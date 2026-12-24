@@ -1,156 +1,2781 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#fff7e8">
-<title>小小邏輯探險家</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>考前練習大冒險</title>
 <style>
-:root{--ink:#24324a;--muted:#718096;--cream:#fff7e8;--paper:#fffdf8;--blue:#6bb8e8;--yellow:#ffd166;--pink:#ff9fba;--green:#8bd3a8;--purple:#b7a4f5;--orange:#ffad66;--shadow:0 8px 22px #30445b16}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--cream);color:var(--ink);touch-action:manipulation}
-body{min-height:100dvh}.app{max-width:1100px;margin:auto;padding:16px 20px 28px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(20px,3vw,30px)}.brand-icon{width:48px;height:48px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;font-size:28px;box-shadow:var(--shadow)}
-.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#fff;border:2px solid #f1e6d3;border-radius:99px;padding:8px 13px;font-weight:800;font-size:14px}.pill b{color:#e69a24}
-.screen{display:none}.screen.active{display:block}
-.hero{background:linear-gradient(135deg,#fff 0%,#fff3d6 100%);border-radius:28px;padding:clamp(20px,4vw,38px);box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
-h1{font-size:clamp(28px,5vw,48px);line-height:1.15;margin:0 0 12px}.hero p{font-size:clamp(16px,2vw,20px);line-height:1.6;color:#5b6980;margin:0 0 20px}.hero-art{font-size:clamp(80px,13vw,140px);text-align:center;filter:drop-shadow(0 12px 4px #d9b66a55)}
-.btn{border:0;border-radius:18px;padding:14px 22px;font-size:19px;font-weight:900;cursor:pointer;min-height:54px;background:var(--blue);color:#12334c;box-shadow:0 5px 0 #4a9acb;transition:transform .08s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4a9acb}.btn.secondary{background:#fff;box-shadow:0 4px 0 #e8dfd1;color:var(--ink)}.btn.small{font-size:15px;min-height:42px;padding:9px 15px;border-radius:14px}
-.section-title{font-size:22px;font-weight:900;margin:24px 0 12px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.level{border:3px solid transparent;background:#fff;border-radius:20px;padding:16px;text-align:left;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}.level:active{transform:scale(.98)}.level .emoji{font-size:30px}.level strong{display:block;font-size:18px;margin:5px 0}.level span{font-size:14px;color:var(--muted)}.level.easy{border-color:#a8dfbc}.level.mid{border-color:#ffe09a}.level.hard{border-color:#f7b1c4}
-.note{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.progress-wrap{height:12px;background:#e9e2d5;border-radius:99px;overflow:hidden;flex:1}.progress{height:100%;width:0;background:linear-gradient(90deg,#8bd3a8,#61b8df);border-radius:99px;transition:width .3s}
-.quiz-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);min-height:450px;display:flex;flex-direction:column}
-.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:13px;font-weight:900;border-radius:99px;padding:6px 11px;background:#edf7ff;color:#36769c}.tag.diff-easy{background:#e7f7ec;color:#34794d}.tag.diff-mid{background:#fff4d9;color:#966a16}.tag.diff-hard{background:#ffe8ef;color:#a64e6b}
-.question{font-size:clamp(23px,3vw,32px);font-weight:900;text-align:center;margin:22px 0 12px;line-height:1.35}.hint{text-align:center;color:var(--muted);font-size:16px;margin-bottom:18px}
-.visual{min-height:135px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 18px;font-size:clamp(30px,5vw,54px);font-weight:900}.bubble{display:inline-grid;place-items:center;min-width:58px;min-height:58px;padding:6px 12px;border-radius:18px;background:#fff3cf;border:3px solid #f3d98d;box-shadow:0 4px 0 #e8d39a}
-.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto}.answer{border:3px solid #e8edf2;background:#f8fbff;border-radius:20px;min-height:78px;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #e2e8ee}.answer:active{transform:translateY(2px);box-shadow:0 2px 0 #e2e8ee}.answer.correct{background:#e8f8ee;border-color:#75c995}.answer.wrong{background:#fff0f0;border-color:#f0a1a1}
-.feedback{min-height:54px;text-align:center;padding:12px 6px 0;font-weight:900;font-size:18px}.feedback.good{color:#27945a}.feedback.try{color:#d47a39}
-.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.reward{font-weight:900;color:#bd8422}.hidden{display:none!important}
-.end-card{background:#fff;border-radius:28px;padding:32px;text-align:center;box-shadow:var(--shadow)}.end-emoji{font-size:80px}.end-card h2{font-size:34px;margin:8px}.end-card p{font-size:18px;color:var(--muted)}
-.badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px}.badge{background:#fff2c9;border-radius:16px;padding:12px 15px;font-weight:900}
-@media(max-width:700px){.app{padding:12px}.hero{grid-template-columns:1fr}.hero-art{display:none}.levels{grid-template-columns:1fr}.quiz-card{min-height:calc(100dvh - 145px)}.answers{gap:8px}.answer{min-height:72px}.brand-icon{width:40px;height:40px}.pill{padding:7px 10px;font-size:12px}}
-@media(min-width:701px){.quiz-card{min-height:540px}.visual{min-height:190px}}
+  :root{
+    --bg:#dff2ff; --bg2:#fff3d6; --card:#ffffff; --ink:#26324a; --muted:#5b6b86;
+    --line:#dbe7f5; --shadow:0 10px 28px rgba(38,80,140,.16);
+    --amber:#f5a623; --amber-d:#d9820b; --teal:#12b5a5; --teal-d:#0a8a7e;
+    --purple:#7c5cd6; --purple-d:#5f3fc0; --pink:#ff6b9d; --green:#37b24d; --red:#fa5252;
+    --chip:#eef5ff; --option:#f7fbff; --option-line:#c9dcf2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16233a; --bg2:#1d2c47; --card:#22334f; --ink:#f2f7ff; --muted:#b8c7dd;
+      --line:#38506f; --shadow:0 10px 28px rgba(0,0,0,.4);
+      --chip:#2b4162; --option:#2a3f5f; --option-line:#4a678c;
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; color:var(--ink);
+    font-family:ui-rounded,"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 8% 6%, rgba(255,214,102,.55) 0 70px, transparent 71px),
+      radial-gradient(circle at 94% 18%, rgba(255,171,207,.45) 0 56px, transparent 57px),
+      radial-gradient(circle at 88% 88%, rgba(140,220,255,.5) 0 84px, transparent 85px),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:48px;}
+  button:focus-visible{outline:4px solid var(--amber); outline-offset:2px;}
+  .wrap{max-width:1020px; margin:0 auto; padding:18px 16px 40px;}
+  [hidden]{display:none !important;}
+
+  /* ---------- home ---------- */
+  .topbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:4px 0 16px;}
+  .hello{
+    flex:1 1 260px; background:var(--card); border:3px solid var(--line); border-radius:22px;
+    padding:14px 18px; box-shadow:var(--shadow); position:relative;
+  }
+  .hello h1{margin:0; font-size:clamp(24px,5vw,36px); line-height:1.25; letter-spacing:.02em;}
+  .hello p{margin:6px 0 0; color:var(--muted); font-size:clamp(15px,3.4vw,18px); font-weight:700;}
+  .pouch{
+    display:flex; align-items:center; gap:10px; background:var(--card); border:3px solid #ffd66e;
+    border-radius:999px; padding:10px 18px 10px 12px; box-shadow:var(--shadow); font-weight:900;
+    font-size:20px;
+  }
+  .pouch svg{width:34px;height:34px;}
+  .pouch small{display:block; font-size:12px; color:var(--muted); font-weight:800;}
+  .icon-btn{
+    width:56px; height:56px; border-radius:50%; border:3px solid var(--line); background:var(--card);
+    font-size:24px; box-shadow:var(--shadow); display:grid; place-items:center; padding:0;
+  }
+  .worlds{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .world{
+    background:var(--card); border-radius:26px; overflow:hidden; box-shadow:var(--shadow);
+    border:3px solid var(--line); display:flex; flex-direction:column;
+  }
+  .world-art{height:132px; display:grid; place-items:center; position:relative; overflow:hidden;}
+  .world-art svg{width:88%; height:118px;}
+  .world-egg .world-art{background:linear-gradient(160deg,#ffe9a8,#ffc95e);}
+  .world-block .world-art{background:linear-gradient(160deg,#b8f1e8,#5fd3c6);}
+  .world-pattern .world-art{background:linear-gradient(160deg,#e2d4ff,#a98bf0);}
+  .world-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .world-body h2{margin:0; font-size:24px;}
+  .world-body .desc{margin:0; color:var(--muted); font-weight:700; line-height:1.55; font-size:15.5px;}
+  .diff-btn{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    border:3px solid var(--option-line); background:var(--option); color:var(--ink);
+    border-radius:18px; padding:10px 14px; min-height:64px;
+    transition:transform .12s ease, border-color .12s ease;
+  }
+  .diff-btn:hover{transform:translateY(-2px);}
+  .diff-btn:active{transform:scale(.98);}
+  .diff-btn .lv{font-weight:900; font-size:19px; white-space:nowrap;}
+  .diff-btn .dstars{color:var(--amber); font-size:17px; letter-spacing:2px; white-space:nowrap;}
+  .diff-btn .reward{margin-left:auto; text-align:right; font-weight:800; color:var(--muted); font-size:14.5px; line-height:1.45;}
+  .diff-btn .reward b{color:var(--ink); font-size:16px;}
+  .diff-btn .go{
+    flex:0 0 auto; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+    background:var(--green); color:#fff; font-size:19px; font-weight:900;
+  }
+  .diff-btn.cleared{border-color:var(--green);}
+  .diff-btn.cleared .go{background:var(--amber);}
+  .exam{
+    margin-top:18px; background:var(--card); border:4px dashed var(--pink); border-radius:26px;
+    box-shadow:var(--shadow); padding:18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+  }
+  .exam .exam-art{flex:0 0 auto;}
+  .exam .exam-art svg{width:92px;height:92px;}
+  .exam .exam-txt{flex:1 1 260px;}
+  .exam h2{margin:0 0 6px; font-size:26px;}
+  .exam p{margin:0; color:var(--muted); font-weight:700; line-height:1.6;}
+  .exam .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .badge{
+    background:var(--chip); border:2px solid var(--line); border-radius:999px;
+    padding:5px 13px; font-weight:900; font-size:15px;
+  }
+  .badge .dstars{color:var(--amber); letter-spacing:2px;}
+  .big-btn{
+    border:0; border-radius:999px; padding:16px 34px; font-size:21px; font-weight:900; color:#fff;
+    background:linear-gradient(180deg,#ff8fb3,var(--pink)); box-shadow:0 8px 0 #d94f7e, var(--shadow);
+    min-height:64px;
+  }
+  .big-btn:active{transform:translateY(4px); box-shadow:0 4px 0 #d94f7e;}
+  .big-btn.green{background:linear-gradient(180deg,#51cf66,var(--green)); box-shadow:0 8px 0 #2b8a3e, var(--shadow);}
+  .big-btn.green:active{box-shadow:0 4px 0 #2b8a3e;}
+  .big-btn.blue{background:linear-gradient(180deg,#4dabf7,#1971c2); box-shadow:0 8px 0 #145a9c, var(--shadow);}
+  .big-btn.blue:active{box-shadow:0 4px 0 #145a9c;}
+  .collection{
+    margin-top:18px; background:var(--card); border:3px solid var(--line); border-radius:26px;
+    box-shadow:var(--shadow); padding:16px 18px;
+  }
+  .collection h2{margin:0 0 4px; font-size:22px;}
+  .collection p{margin:0 0 12px; color:var(--muted); font-weight:700;}
+  .stickers{display:grid; grid-template-columns:repeat(5,1fr); gap:10px;}
+  .sticker{
+    border:3px dashed var(--line); border-radius:18px; padding:10px 4px 8px; text-align:center;
+    color:var(--muted); font-size:13px; font-weight:800; line-height:1.35;
+  }
+  .sticker svg{width:46px;height:46px; display:block; margin:0 auto 4px;}
+  .sticker.got{border-style:solid; border-color:#ffd66e; color:var(--ink); background:var(--chip);}
+  .sticker:not(.got) svg{filter:grayscale(1); opacity:.28;}
+  .parent-zone{margin-top:22px; text-align:center; color:var(--muted); font-size:14px; font-weight:700;}
+  .parent-zone button{
+    background:none; border:0; color:var(--muted); text-decoration:underline; font-size:14px;
+    font-weight:700; min-height:40px; padding:8px 12px;
+  }
+
+  /* ---------- game ---------- */
+  .game-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
+  .back-btn{
+    border:3px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px;
+    padding:10px 18px; font-weight:900; font-size:17px; box-shadow:var(--shadow);
+  }
+  .game-title{font-weight:900; font-size:clamp(19px,4.4vw,25px);}
+  .game-top .spacer{flex:1;}
+  .progress-wrap{background:var(--card); border:3px solid var(--line); border-radius:20px; padding:12px 16px; box-shadow:var(--shadow); margin-bottom:14px;}
+  .progress-label{display:flex; justify-content:space-between; font-weight:900; font-size:17px; margin-bottom:8px; flex-wrap:wrap; gap:6px;}
+  .progress-label .reward-note{color:var(--muted); font-size:15px;}
+  .track{height:20px; border-radius:999px; background:var(--chip); border:2px solid var(--line); overflow:hidden;}
+  .fill{height:100%; width:0; border-radius:999px; background:repeating-linear-gradient(45deg,#51cf66 0 16px,#37b24d 16px 32px); transition:width .45s ease;}
+  .dots{display:flex; gap:8px; margin-top:10px;}
+  .dot{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);background:var(--chip);display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--muted);}
+  .dot.now{border-color:var(--amber); color:var(--ink); transform:scale(1.12);}
+  .dot.ok{background:#d3f9d8; border-color:var(--green); color:#2b8a3e;}
+  .dot.miss{background:#ffe3e3; border-color:var(--red); color:#c92a2a;}
+  @media (prefers-color-scheme: dark){
+    .dot.ok{background:#1e4630; color:#8ce99a;} .dot.miss{background:#5a2626; color:#ffa8a8;}
+  }
+  .qcard{background:var(--card); border:3px solid var(--line); border-radius:28px; box-shadow:var(--shadow); padding:20px 18px 18px; position:relative; overflow:hidden;}
+  .qtype{display:inline-block; background:var(--chip); border:2px solid var(--line); border-radius:999px; padding:4px 14px; font-weight:900; font-size:15px; margin-bottom:10px;}
+  #game-diff{margin-left:6px; vertical-align:top; display:inline-block; margin-bottom:10px;}
+  .prompt{font-size:clamp(24px,5.6vw,34px); font-weight:900; line-height:1.35; margin:0 0 6px;}
+  .prompt-sub{color:var(--muted); font-weight:800; font-size:clamp(15px,3.6vw,18px); margin:0 0 14px; line-height:1.5;}
+  .visual{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 0 16px;}
+  .visual svg{max-width:100%; max-height:300px;}
+  .tools{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+  .tool-btn{
+    border:3px solid var(--option-line); background:var(--option); color:var(--ink);
+    border-radius:999px; padding:10px 20px; font-weight:900; font-size:17px; min-height:54px;
+  }
+  .tool-btn:active{transform:scale(.97);}
+  .hint-box{
+    background:#fff8db; border:3px dashed #ffd66e; color:#7a5b00; border-radius:18px;
+    padding:12px 16px; font-weight:800; font-size:17px; line-height:1.55; margin-bottom:14px;
+  }
+  @media (prefers-color-scheme: dark){ .hint-box{background:#4a3d14; color:#ffe8a3;} }
+  .options{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .option{
+    position:relative; border:4px solid var(--option-line); background:var(--option); color:var(--ink);
+    border-radius:22px; padding:16px 8px 14px; min-height:96px; font-size:34px; font-weight:900;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .option:hover{transform:translateY(-3px); border-color:var(--amber);}
+  .option:active{transform:scale(.97);}
+  .option .num{
+    position:absolute; top:8px; left:10px; width:28px; height:28px; border-radius:50%;
+    background:var(--chip); border:2px solid var(--line); font-size:15px; display:grid; place-items:center; color:var(--muted);
+  }
+  .option.correct{border-color:var(--green); background:#d3f9d8;}
+  .option.wrong{border-color:var(--red); background:#ffe3e3; opacity:.75;}
+  .option:disabled{cursor:default;}
+  .option:disabled:hover{transform:none;}
+  @media (prefers-color-scheme: dark){
+    .option.correct{background:#1e4630;} .option.wrong{background:#5a2626;}
+  }
+  .option svg{max-width:100%; height:auto; max-height:150px;}
+  .feedback{margin-top:16px; border-radius:20px; padding:16px; font-size:18px; font-weight:800; line-height:1.65;}
+  .feedback.good{background:#d3f9d8; border:3px solid var(--green); color:#1e5c2c;}
+  .feedback.try{background:#fff3bf; border:3px solid #ffd66e; color:#7a5b00;}
+  .feedback.show{background:#ffe8cc; border:3px solid var(--amber); color:#7a4a00;}
+  @media (prefers-color-scheme: dark){
+    .feedback.good{background:#1e4630; color:#b2f2bb;}
+    .feedback.try{background:#4a3d14; color:#ffe8a3;}
+    .feedback.show{background:#54380f; color:#ffd8a8;}
+  }
+  .feedback .fb-title{font-size:23px; font-weight:900; display:block; margin-bottom:4px;}
+  .feedback .explain{font-weight:700;}
+  .next-row{display:flex; justify-content:center; margin-top:16px;}
+
+  /* egg path */
+  .egg-board{position:relative; width:min(520px,100%);}
+  .egg-board .path-svg{position:absolute; inset:0; width:100%; height:100%;}
+  .egg-grid{position:relative; display:grid; height:100%;}
+  .egg-cell{display:grid; place-items:center; position:relative;}
+  .egg{
+    width:80%; height:92%; max-height:96px; display:grid; place-items:center; position:relative;
+    background:radial-gradient(circle at 35% 28%, #fffbe8, #ffe9a8 55%, #ffd66e);
+    border:3px solid #e8b84b; border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+    font-weight:900; font-size:clamp(19px,5vw,28px); color:#6b4e00;
+    box-shadow:0 5px 0 rgba(180,130,30,.35);
+  }
+  .egg.star-egg{background:radial-gradient(circle at 35% 28%,#fff,#ffe3ec 55%,#ffb3cd); border-color:var(--pink); color:#c2255c; font-size:clamp(24px,6vw,34px);}
+  .egg .arrow{
+    position:absolute; top:-6px; right:-4px; width:30px; height:30px; border-radius:50%;
+    background:var(--red); color:#fff; font-size:17px; display:grid; place-items:center; border:2px solid #fff;
+  }
+  .egg .mini-star{position:absolute; bottom:2px; right:6px; font-size:15px; color:#c2255c;}
+
+  /* pattern */
+  .pat-grid{display:grid; gap:4px; width:min(560px,100%);}
+  .pat-cell{aspect-ratio:1; border-radius:6px; border:2px solid #9db8d6; background:#fff;}
+  .pat-cell.blue{background:#3d9be9; border-color:#2b7fc4;}
+  .pat-cell.q{background:#fff3bf; border:3px dashed var(--amber); display:grid; place-items:center; font-weight:900; color:#b07d00; font-size:clamp(15px,4vw,22px);}
+  .pat-cell.answer{background:#51cf66; border-color:#2b8a3e;}
+  .pat-cell.grp-a{box-shadow:inset 0 0 0 3px #ffa94d;}
+  .pat-cell.grp-b{box-shadow:inset 0 0 0 3px #b197fc;}
+  .pat-col{display:grid; gap:4px; width:52px;}
+  .pat-col .pat-cell{width:52px;}
+
+  /* puzzle */
+  .puz-board{display:grid; gap:4px; width:min(440px,100%);}
+  .puz-cell{aspect-ratio:1; border-radius:9px; display:grid; place-items:center; font-size:clamp(20px,5.5vw,30px); color:#fff; text-shadow:0 2px 3px rgba(0,0,0,.35); font-weight:900;}
+  .puz-cell.faded{opacity:.22;}
+  .puz-cell.target{box-shadow:inset 0 0 0 4px #fff, 0 0 0 3px var(--ink);}
+  .shape-grid{display:grid; gap:3px;}
+  .shape-cell{width:34px; height:34px; border-radius:7px;}
+  .shape-cell.on{background:#5f7fb8; border:2px solid #47679c;}
+  .shape-cell.off{background:transparent;}
+
+  /* symbol equations */
+  .eqs{display:flex; flex-direction:column; gap:12px; align-items:center; padding:6px 0 4px;}
+  .eq{
+    font-size:clamp(30px,8vw,44px); font-weight:900; letter-spacing:.06em;
+    background:var(--option); border:3px solid var(--option-line); border-radius:18px; padding:8px 26px;
+    white-space:nowrap;
+  }
+  .eq.ask{border-color:var(--pink); background:#fff0f6;}
+  @media (prefers-color-scheme: dark){ .eq.ask{background:#4a2438;} }
+  .sym{display:inline-block; min-width:.9em; text-align:center;}
+
+
+  /* new worlds art */
+  .world-detective .world-art{background:linear-gradient(160deg,#ffe0cc,#ffa94d);}
+  .world-number .world-art{background:linear-gradient(160deg,#d0ebff,#74c0fc);}
+  .world-life .world-art{background:linear-gradient(160deg,#d3f9d8,#69db7c);}
+  .dots{flex-wrap:wrap;}
+
+  /* robot matrix */
+  .robot-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:min(430px,100%);}
+  .robot-cell{border:3px solid var(--line); border-radius:16px; background:var(--option);
+    display:grid; place-items:center; padding:6px 2px; min-height:104px;}
+  .robot-cell.missing{border:3px dashed var(--amber); background:#fff8db;}
+  .robot-cell.hl{border-color:var(--green); background:#d3f9d8;}
+  @media (prefers-color-scheme: dark){
+    .robot-cell.missing{background:#4a3d14;} .robot-cell.hl{background:#1e4630;}
+  }
+  .big-q{font-size:56px; font-weight:900; color:#e8590c;}
+
+  /* puzzle equation */
+  .eq-pieces{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:6px 0 4px;}
+  .eq-slots{display:flex; gap:10px; justify-content:center; align-items:center; margin-top:14px; flex-wrap:wrap;}
+  .eq-slot{width:74px; height:62px; border:3px dashed var(--option-line); border-radius:14px;
+    display:grid; place-items:center; font-size:32px; font-weight:900; color:var(--muted); background:var(--option);}
+  .eq-slot.ask{border-color:var(--pink); color:#c2255c;}
+  .eq-sign{font-size:34px; font-weight:900;}
+  .eq-assembled{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px;}
+
+  /* decorations */
+  .decor-scene{position:relative; width:min(560px,100%); height:320px; border-radius:24px;
+    border:3px solid var(--line); overflow:hidden;}
+  .decor-bg{position:absolute; left:50%; top:52%; transform:translate(-50%,-50%);
+    font-size:230px; opacity:.35; line-height:1;}
+  .decor-given{position:absolute; top:10px; right:12px; background:var(--card);
+    border:3px dashed var(--amber); border-radius:999px; padding:5px 16px;
+    font-weight:900; font-size:21px; z-index:3;}
+  .decor-item{position:absolute; transform:translate(-50%,-50%); font-size:36px; line-height:1; z-index:2;}
+  .decor-item.hl{outline:4px solid var(--green); outline-offset:2px; border-radius:50%;
+    background:rgba(255,255,255,.75);}
+  .decor-item.dim{opacity:.3;}
+
+  /* fruit circle */
+  .fruit-circle{position:relative; width:min(350px,92vw); aspect-ratio:1;}
+  .fruit-center{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:74px;}
+  .fruit-pos{position:absolute; transform:translate(-50%,-50%); width:58px; height:58px;
+    border-radius:50%; display:grid; place-items:center; font-size:38px;
+    background:var(--option); border:3px solid var(--option-line);}
+  .fruit-pos.empty{background:transparent; border:3px dashed var(--option-line);}
+  .fruit-pos.badge{background:#fff3bf; border:4px dashed var(--amber); font-size:34px;}
+  .fruit-pos.found{background:#d3f9d8; border:4px solid var(--green);}
+  .fruit-pos.faint{opacity:.45;}
+  .fruit-opt{font-size:52px; line-height:1.1;}
+  .opt-name{font-size:18px; font-weight:900; color:var(--muted);}
+
+  /* transparent overlay */
+  .ov-row{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; width:100%;}
+  .ov-sheet{display:flex; flex-direction:column; align-items:center; gap:5px;}
+  .ov-label{font-weight:900; font-size:16px;}
+  .ov-plus{font-size:26px; font-weight:900; color:var(--muted);}
+  .ov-board{position:relative; display:grid; gap:3px; width:160px;}
+  .ov-board.small{width:min(104px,100%);}
+  .ov-cell.big{font-size:36px;}
+  .ov-cell{aspect-ratio:1; border:2px solid var(--option-line); border-radius:8px;
+    background:var(--option); display:grid; place-items:center; font-size:24px; line-height:1;}
+  .ov-cell.pink{background:#ffd6e7; border-color:#f783ac;}
+  .ov-cell.outside{opacity:.35;}
+  .ov-rect{position:absolute; border:4px dashed #e8590c; border-radius:12px; pointer-events:none;}
+  @media (max-width:520px){
+    .decor-scene{height:280px;}
+    .decor-item{font-size:30px;}
+    .decor-bg{font-size:180px;}
+    .fruit-pos{width:50px;height:50px;font-size:32px;}
+    .fruit-center{font-size:58px;}
+    .ov-board{width:124px;}
+    .ov-cell{font-size:19px;}
+    .robot-cell{min-height:88px;}
+    .eq-slot{width:60px;height:54px;}
+    .stickers{grid-template-columns:repeat(3,1fr);}
+    .sticker{font-size:12px;}
+    .sticker svg{width:38px;height:38px;}
+  }
+
+  /* ---------- result ---------- */
+  .result-card{background:var(--card); border:3px solid var(--line); border-radius:28px; box-shadow:var(--shadow); padding:26px 20px; text-align:center; position:relative; overflow:hidden;}
+  .result-card .reward-art svg{width:150px; height:150px;}
+  .result-card h2{font-size:clamp(28px,6.5vw,40px); margin:8px 0 6px;}
+  .result-card .sub{color:var(--muted); font-weight:800; font-size:18px; line-height:1.6; margin:0 0 14px;}
+  .score-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:14px 0 6px;}
+  .score-box{background:var(--chip); border:3px solid var(--line); border-radius:20px; padding:12px 22px; min-width:130px;}
+  .score-box .big{font-size:32px; font-weight:900;}
+  .score-box .cap{color:var(--muted); font-weight:800; font-size:14px;}
+  .breakdown{max-width:480px; margin:16px auto 4px; text-align:left;}
+  .breakdown h3{margin:0 0 8px; font-size:19px; text-align:center;}
+  .bd-row{display:flex; align-items:center; gap:10px; margin:8px 0; font-weight:800;}
+  .bd-row .bd-name{flex:0 0 118px;}
+  .bd-row .bd-track{flex:1; height:18px; background:var(--chip); border:2px solid var(--line); border-radius:999px; overflow:hidden;}
+  .bd-row .bd-fill{height:100%; background:linear-gradient(90deg,#4dabf7,#1971c2);}
+  .bd-row .bd-num{flex:0 0 52px; text-align:right;}
+  .result-btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px;}
+  .review{margin-top:18px; background:var(--card); border:3px solid var(--line); border-radius:26px; box-shadow:var(--shadow); padding:18px;}
+  .review h2{margin:0 0 6px; font-size:23px;}
+  .review .rev-note{color:var(--muted); font-weight:700; margin:0 0 14px; line-height:1.6;}
+  .rev-item{border:3px solid var(--line); border-radius:20px; padding:14px 16px; margin-bottom:12px; background:var(--option);}
+  .rev-item h3{margin:0 0 8px; font-size:19px;}
+  .rev-visual{display:flex; justify-content:center; padding:6px 0 10px;}
+  .rev-visual .egg-board{width:min(360px,100%);}
+  .rev-visual .puz-board{width:min(320px,100%);}
+  .rev-visual .pat-grid{width:min(420px,100%);}
+  .rev-visual svg{max-width:100%; height:auto;}
+  .rev-ans{font-weight:900; font-size:18px; color:#2b8a3e;}
+  @media (prefers-color-scheme: dark){ .rev-ans{color:#8ce99a;} }
+  .rev-exp{font-weight:700; line-height:1.65; margin-top:4px;}
+
+  /* confetti + modal + toast */
+  .confetti-layer{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:60;}
+  .confetti{position:absolute; top:-40px; font-size:26px; animation:fall linear forwards;}
+  @keyframes fall{
+    to{transform:translate(var(--dx),110vh) rotate(var(--rot)); opacity:.9;}
+  }
+  .bounce{animation:bounceIn .7s cubic-bezier(.2,1.6,.4,1) both;}
+  @keyframes bounceIn{from{transform:scale(.3); opacity:0;} to{transform:scale(1); opacity:1;}}
+  .shake{animation:shake .45s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-7px);}75%{transform:translateX(7px);}}
+  .modal-back{position:fixed; inset:0; background:rgba(20,35,60,.55); display:grid; place-items:center; z-index:70; padding:18px;}
+  .modal{background:var(--card); color:var(--ink); border-radius:26px; padding:24px; max-width:420px; width:100%; text-align:center; box-shadow:var(--shadow);}
+  .modal h2{margin:0 0 8px; font-size:24px;}
+  .modal p{color:var(--muted); font-weight:700; line-height:1.6;}
+  .modal .row{display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap;}
+  .toast{
+    position:fixed; left:50%; bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%); background:var(--ink); color:var(--card); font-weight:800;
+    border-radius:999px; padding:12px 22px; z-index:80; box-shadow:var(--shadow); max-width:92vw; text-align:center;
+  }
+  @media (max-width:820px){
+    .worlds{grid-template-columns:1fr;}
+    .world-art{height:112px;}
+    .stickers{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:520px){
+    .wrap{padding:12px 10px 34px;}
+    .game-top{margin-bottom:8px; flex-wrap:nowrap;}
+    .game-top .icon-btn{width:48px;height:48px; flex:0 0 auto;}
+    .back-btn{padding:8px 14px; font-size:16px; white-space:nowrap;}
+    .game-title{font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .progress-wrap{padding:10px 14px; margin-bottom:10px;}
+    .progress-label{font-size:16px; margin-bottom:6px;}
+    .track{height:16px;}
+    .dots{margin-top:8px;}
+    .dot{width:26px;height:26px;font-size:13px;}
+    .qcard{padding:14px 12px 14px;}
+    .prompt{font-size:25px;}
+    .prompt-sub{margin-bottom:8px;}
+    .visual{padding:4px 0 10px;}
+    .visual svg{max-height:248px;}
+    .tools{margin-bottom:10px;}
+    .tool-btn{min-height:50px; padding:8px 18px;}
+    .options{gap:8px;}
+    .option{min-height:80px; font-size:29px; padding:14px 4px 12px;}
+    .shape-cell{width:27px;height:27px;}
+    .pat-col,.pat-col .pat-cell{width:42px;}
+    .stickers{grid-template-columns:repeat(2,1fr);}
+    .exam{justify-content:center; text-align:center;}
+    .exam .badges{justify-content:center;}
+    .eq{padding:8px 16px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .confetti{display:none;}
+    .bounce,.shake{animation:none;}
+    .fill{transition:none;}
+    html{scroll-behavior:auto;}
+  }
 </style>
 </head>
 <body>
-<div class="app">
-<header>
-  <div class="brand"><div class="brand-icon">🧭</div>小小邏輯探險家</div>
-  <div class="stats"><div class="pill">⭐ 星星 <b id="stars">0</b></div><div class="pill">🏅 徽章 <b id="badgeCount">0</b></div></div>
-</header>
+<div class="wrap">
 
-<section id="home" class="screen active">
-  <div class="hero">
-    <div><h1>準備好動動<br>小腦袋了嗎？</h1><p>闖過有趣的數字、圖形和觀察任務！每答對一題，就能收集星星，慢慢成為邏輯小高手。</p><button class="btn" onclick="startGame('mix')">🚀 開始探險</button></div>
-    <div class="hero-art">🦊💡</div>
-  </div>
-  <div class="section-title">選擇今天的挑戰</div>
-  <div class="levels">
-    <button class="level easy" onclick="startGame('easy')"><div class="emoji">🌱</div><strong>暖身小任務</strong><span>簡單｜每題 1 顆星<br>看圖、數數、找規律</span></button>
-    <button class="level mid" onclick="startGame('mid')"><div class="emoji">🧩</div><strong>動腦挑戰</strong><span>普通｜每題 2 顆星<br>數字推理、圖形變化</span></button>
-    <button class="level hard" onclick="startGame('hard')"><div class="emoji">🏆</div><strong>高手任務</strong><span>困難｜每題 3 顆星<br>多步驟觀察與空間想像</span></button>
-  </div>
-  <p class="note">家長小提醒：題目是依照練習卷中常見的易錯題型延伸設計，包含數字路徑、圖形拼組、鏡像、圖案規律、符號算式與數量推理。答錯可以再試，不會扣星星。</p>
-</section>
+  <!-- ======= HOME ======= -->
+  <section id="home">
+    <div class="topbar">
+      <div class="hello">
+        <h1>選一個世界，開始冒險！</h1>
+        <p>每關 5 題，答對 4 題就過關拿獎勵。慢慢想，你可以的！</p>
+      </div>
+      <div class="pouch" aria-label="星星總數">
+        <span id="pouch-star"></span>
+        <span><small>我的星星</small><span id="star-total">0</span> 顆</span>
+      </div>
+      <button class="icon-btn" id="sound-btn" aria-label="音效開關" title="音效開關">🔊</button>
+    </div>
 
-<section id="game" class="screen">
-  <div class="topline"><button class="btn secondary small" onclick="goHome()">← 回首頁</button><div class="progress-wrap"><div id="progress" class="progress"></div></div><b id="counter">1 / 8</b></div>
-  <div class="quiz-card">
-    <div class="meta"><span id="typeTag" class="tag">觀察力</span><span id="difficulty" class="tag diff-easy">簡單</span><span id="reward" class="tag">答對 +1 ⭐</span></div>
-    <div id="question" class="question"></div>
-    <div id="hint" class="hint"></div>
-    <div id="visual" class="visual"></div>
-    <div id="answers" class="answers"></div>
-    <div id="feedback" class="feedback"></div>
-    <div class="bottom"><div class="reward" id="streak">✨ 開始累積連勝吧！</div><button id="next" class="btn hidden" onclick="nextQuestion()">下一題 ➜</button></div>
-  </div>
-</section>
+    <div class="worlds" id="worlds"></div>
 
-<section id="finish" class="screen">
-  <div class="end-card"><div class="end-emoji">🎉🏆🎉</div><h2>探險完成！</h2><p id="summary"></p><div class="badges" id="earned"></div><button class="btn" onclick="startGame(currentMode)">再玩一次</button> <button class="btn secondary" onclick="goHome()">回首頁</button></div>
-</section>
+    <div class="exam">
+      <div class="exam-art" id="exam-art"></div>
+      <div class="exam-txt">
+        <h2>考試挑戰</h2>
+        <p>六個世界的題目混在一起，一共 12 題，就像真的考試一樣！</p>
+        <div class="badges">
+          <span class="badge">困難程度 <span class="dstars">★★</span> 中等</span>
+          <span class="badge">過關獎勵：50 顆星 ＋ 考試小達人徽章</span>
+          <span class="badge" id="exam-cleared" hidden>✓ 已過關</span>
+        </div>
+      </div>
+      <button class="big-btn" id="exam-btn">開始挑戰 ▶</button>
+    </div>
+
+    <div class="collection">
+      <h2>我的貼紙收藏牆</h2>
+      <p>過關就可以拿到貼紙、徽章和獎盃，全部收集起來吧！</p>
+      <div class="stickers" id="stickers"></div>
+    </div>
+
+    <div class="parent-zone">
+      家長區：
+      <button id="reset-btn" type="button">重設星星與過關紀錄</button>
+    </div>
+  </section>
+
+  <!-- ======= GAME ======= -->
+  <section id="game" hidden>
+    <div class="game-top">
+      <button class="back-btn" id="back-btn">← 回地圖</button>
+      <span class="game-title" id="game-title"></span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="sound-btn-2" aria-label="音效開關" title="音效開關">🔊</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progress-text"></span>
+        <span class="reward-note" id="progress-reward"></span>
+      </div>
+      <div class="track"><div class="fill" id="progress-fill"></div></div>
+      <div class="dots" id="progress-dots"></div>
+    </div>
+    <div class="qcard" id="qcard">
+      <span class="qtype" id="q-type"></span>
+      <span class="badge" id="game-diff"></span>
+      <p class="prompt" id="q-prompt"></p>
+      <p class="prompt-sub" id="q-sub"></p>
+      <div class="visual" id="q-visual"></div>
+      <div class="tools">
+        <button class="tool-btn" id="speak-btn">🔈 唸題目</button>
+        <button class="tool-btn" id="hint-btn">💡 提示</button>
+      </div>
+      <div class="hint-box" id="hint-box" hidden></div>
+      <div class="options" id="q-options"></div>
+      <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+      <div class="next-row"><button class="big-btn green" id="next-btn" hidden>下一題 ▶</button></div>
+    </div>
+  </section>
+
+  <!-- ======= RESULT ======= -->
+  <section id="result" hidden>
+    <div class="result-card" id="result-card"></div>
+    <div class="review" id="review" hidden></div>
+  </section>
 </div>
+
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
 <script>
-const $=id=>document.getElementById(id);
-let stars=0,badges=0,currentMode='mix',questions=[],index=0,streak=0,earnedThis=0,answered=false;
-const types=['數字規律','圖形觀察','符號算式','空間想像','鏡像與方向','數量推理'];
-const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
-function show(id){['home','game','finish'].forEach(x=>$(x).classList.toggle('active',x===id))}
-function goHome(){show('home');updateStats()}
-function updateStats(){$('stars').textContent=stars;$('badgeCount').textContent=badges}
-function makeQ(type,diff){
- const easy=diff===0, hard=diff===2;
- if(type==='數字規律'){
-  let start=easy?rnd(5)+1:rnd(8)+2, step=hard?pick([2,3,4]):1;
-  let seq=[0,1,2,3].map(i=>start+i*step), ans=start+4*step;
-  return {type,question:'數字排排站，下一個數字是？',hint:'看看每次增加多少。',visual:seq.map(n=>`<span class="bubble">${n}</span>`).join('<span style="color:#e99b42">→</span>')+'<span style="color:#e99b42">?</span>',answer:String(ans),options:opts(ans),diff};
- }
- if(type==='符號算式'){
-  let a=easy?pick([2,3,4,5]):pick([4,5,6,7]),b=easy?pick([1,2,3]):pick([2,3,4]),c=a-b;
-  return {type,question:'想一想，星星代表多少？',hint:`🌟 − ${b} = ${c}，🌟 是多少？`,visual:`<span>🌟 − ${b} = ${c}</span>`,answer:String(a),options:opts(a),diff};
- }
- if(type==='數量推理'){
-  let a=rnd(5)+3,b=rnd(4)+1,ans=a+b;
-  return {type,question:'把兩堆東西合起來，一共有幾個？',hint:'可以先數左邊，再接著數右邊。',visual:`<span>🍎</span><b>${'●'.repeat(a)}</b><span>＋</span><span>🍊</span><b>${'●'.repeat(b)}</b>`,answer:String(ans),options:opts(ans),diff};
- }
- if(type==='圖形觀察'){
-  let patterns=[['🔴','🔵','🔴','🔵'],['⭐','🌙','⭐','🌙'],['🔺','🟦','🔺','🟦']];
-  let p=pick(patterns),ans=p[0];
-  if(hard){p=['🔴','🔵','🟢','🔴'];ans='🔵'}
-  return {type,question:'仔細看圖案，問號應該放哪一個？',hint:'找找看圖案出現的順序。',visual:p.map(x=>`<span class="bubble">${x}</span>`).join('')+'<span>❓</span>',answer:ans,options:shuffle([ans,...pick([['🟡','🟣'],['🌟','🌙'],['🟠','🟢']]).filter(x=>x!==ans).slice(0,2)]),diff};
- }
- if(type==='空間想像'){
-  let shapes=easy?['🧊','🧊','🧊']:['🧱','🧊','🧱'];
-  let ans=easy?'3':'4';
-  if(hard)ans='5';
-  return {type,question:'積木有幾個？數一數看得到的方塊。',hint:'被擋住的地方也要想一想喔！',visual:`<span style="font-size:65px">🧊</span><span style="font-size:65px">🧊</span><span style="font-size:65px">🧊</span>${hard?'<span style="font-size:65px">🧊</span>':''}`,answer:ans,options:opts(+ans),diff};
- }
- if(type==='鏡像與方向'){
-  let ans=pick(['⬅️','➡️','⬆️']);
-  let map={'⬅️':'➡️','➡️':'⬅️','⬆️':'⬆️'};
-  return {type,question:'照鏡子看，箭頭會朝哪裡？',hint:'鏡子會讓左右交換喔！',visual:`<span>${ans}</span><span>🪞</span><span>❓</span>`,answer:map[ans],options:shuffle(['⬅️','➡️','⬆️']),diff};
- }
+"use strict";
+/* ================= utils ================= */
+function randInt(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function choice(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
 }
-function opts(n){let arr=new Set([n]);while(arr.size<3){let v=Math.max(0,n+pick([-3,-2,-1,1,2,3]));arr.add(v)}return shuffle([...arr].map(String))}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function startGame(mode){
- currentMode=mode;index=0;streak=0;earnedThis=0;
- let d=mode==='easy'?0:mode==='mid'?1:mode==='hard'?2:-1;
- let pool=d===0?['數量推理','數字規律','圖形觀察']:d===1?['數字規律','符號算式','鏡像與方向','圖形觀察']:d===2?['空間想像','符號算式','鏡像與方向','數字規律']:types;
- questions=Array.from({length:8},(_,i)=>makeQ(pick(pool),d===-1?i%3:d));
- show('game');render();
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* ================= config ================= */
+const DIFFS = {
+  easy:   { label:"簡單", stars:"★",   rewardStars:10, rewardName:"貼紙", kind:"sticker" },
+  medium: { label:"中等", stars:"★★",  rewardStars:20, rewardName:"徽章", kind:"badge" },
+  hard:   { label:"挑戰", stars:"★★★", rewardStars:30, rewardName:"獎盃", kind:"trophy" }
+};
+const EXAM = { label:"中等", stars:"★★", rewardStars:50, rewardName:"考試小達人徽章", kind:"badge", total:12, pass:10 };
+const WORLDS = [
+  { id:"egg", cls:"world-egg", name:"數字蛋世界", short:"數字蛋", color:"#f5a623", variant:0,
+    desc:"蛋排成會轉彎的小路，照著數字一顆一顆數，找出星星蛋是幾號！" },
+  { id:"block", cls:"world-block", name:"積木拼圖世界", short:"積木拼圖", color:"#12b5a5", variant:1,
+    desc:"數積木、找一樣的積木、透明片疊疊樂，還有換個方向看積木！" },
+  { id:"pattern", cls:"world-pattern", name:"規律符號世界", short:"規律符號", color:"#7c5cd6", variant:2,
+    desc:"藍白格子有規律，符號算式要倒著算，動動腦找出答案！" },
+  { id:"detective", cls:"world-detective", name:"圖案偵探世界", short:"圖案偵探", color:"#e8590c", variant:3,
+    desc:"小機器人找規律、鏡子裡的圖形、瓢蟲照斑點連連看！" },
+  { id:"number", cls:"world-number", name:"數字魔法世界", short:"數字魔法", color:"#1971c2", variant:4,
+    desc:"球衣號碼、數字金字塔，還有拼圖片拼成的算式！" },
+  { id:"life", cls:"world-life", name:"生活大挑戰世界", short:"生活挑戰", color:"#2f9e44", variant:5,
+    desc:"數飾品、水果圍圈圈、水管分水，生活裡都是數學！" }
+];
+const TYPE_NAMES = {
+  egg:"數字蛋路徑", cubeCount:"數積木", cubeSame:"找一樣的積木",
+  puzzle:"拼圖星星", pattern:"藍白規律", symbol:"符號算式",
+  robot:"小機器人矩陣", mirror:"鏡子反射", ladybug:"瓢蟲連連看",
+  jersey:"球衣數列", pyramid:"數字金字塔", puzzleEq:"拼圖算式",
+  decor:"數飾品", fruit:"水果圓圈規律", water:"水管分水",
+  overlay:"透明片疊疊樂", cubeView:"積木換方向看"
+};
+const ALL_TYPES = ["egg","cube","puzzle","pattern","symbol",
+  "robot","mirror","ladybug","jersey","pyramid","puzzleEq",
+  "decor","fruit","water","overlay","cubeView"];
+const PRAISE = ["太棒了！","答對了，你好厲害！","就是這樣！","哇，你找到答案了！","好聰明！","答對囉，繼續加油！"];
+
+/* ================= session state (in-memory) ================= */
+const state = {
+  stars: 0,
+  cleared: new Set(),       // "egg-easy" / "exam"
+  stickers: new Set(),      // sticker ids
+  soundOn: true
+};
+let run = null; // current run
+
+/* ================= svg icons ================= */
+function starSVG(color){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 38 L96 39 L69 60 L79 93 L50 73 L21 93 L31 60 L4 39 L38 38 Z" fill="'+(color||"#ffc107")+'" stroke="#e8a100" stroke-width="4" stroke-linejoin="round"/></svg>';
 }
-function render(){
- let q=questions[index];answered=false;
- $('progress').style.width=(index/8*100)+'%';$('counter').textContent=`${index+1} / 8`;
- $('typeTag').textContent=q.type;
- let d=q.diff;$('difficulty').textContent=['簡單','普通','困難'][d];$('difficulty').className='tag '+['diff-easy','diff-mid','diff-hard'][d];
- let reward=d+1;$('reward').textContent=`答對 +${reward} ⭐`;
- $('question').textContent=q.question;$('hint').textContent=q.hint;$('visual').innerHTML=q.visual;
- $('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');
- $('streak').textContent=streak?`🔥 連續答對 ${streak} 題`:'✨ 開始累積連勝吧！';
- $('answers').innerHTML='';
- q.options.forEach(opt=>{let b=document.createElement('button');b.className='answer';b.textContent=opt;b.onclick=()=>choose(b,opt,q);$('answers').appendChild(b)});
+function rewardSVG(kind, color, variant){
+  const glyphs=["★","♥","♠","●","▲","◆"];
+  const glyph=glyphs[(variant||0)%glyphs.length];
+  if(kind==="trophy"){
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+      +'<path d="M30 14 h60 v26 a30 30 0 0 1 -60 0 Z" fill="#ffc107" stroke="#e8a100" stroke-width="4"/>'
+      +'<path d="M30 22 H14 a16 16 0 0 0 20 20 M90 22 h16 a16 16 0 0 1 -20 20" fill="none" stroke="#e8a100" stroke-width="7"/>'
+      +'<rect x="52" y="68" width="16" height="16" fill="#e8a100"/>'
+      +'<rect x="36" y="84" width="48" height="12" rx="4" fill="'+color+'"/>'
+      +'<text x="60" y="52" text-anchor="middle" font-size="34" font-weight="900" fill="#fff3bf">'+glyph+'</text>'
+      +'</svg>';
+  }
+  if(kind==="badge"){
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+      +'<path d="M42 74 L30 112 L52 100 L60 114 L68 100 L90 112 L78 74" fill="'+color+'"/>'
+      +'<circle cx="60" cy="48" r="38" fill="#ffc107" stroke="#e8a100" stroke-width="5"/>'
+      +'<circle cx="60" cy="48" r="29" fill="none" stroke="#fff3bf" stroke-width="4" stroke-dasharray="6 6"/>'
+      +'<text x="60" y="62" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">'+glyph+'</text>'
+      +'</svg>';
+  }
+  return '<svg viewBox="0 0 120 120" aria-hidden="true">'
+    +'<circle cx="60" cy="60" r="50" fill="'+color+'"/>'
+    +'<circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>'
+    +'<text x="60" y="80" text-anchor="middle" font-size="52" font-weight="900" fill="#fff">'+glyph+'</text>'
+    +'</svg>';
 }
-function choose(btn,opt,q){
- if(answered)return;
- if(String(opt)===String(q.answer)){
-  answered=true;let gain=q.diff+1;stars+=gain;earnedThis+=gain;streak++;updateStats();
-  btn.classList.add('correct');$('feedback').textContent=pick(['太棒了！答對了！🎉','好厲害！你觀察得很仔細！⭐','答對啦！再接再厲！👏']);$('feedback').className='feedback good';
-  $('answers').querySelectorAll('button').forEach(b=>b.disabled=true);
-  $('next').classList.remove('hidden');
- }else{
-  btn.classList.add('wrong');btn.disabled=true;streak=0;$('feedback').textContent='再想一想！看看提示，還有一次機會喔 😊';$('feedback').className='feedback try';
-  $('streak').textContent='🌈 錯了也沒關係，勇敢再試一次！';
- }
+function worldArt(id){
+  if(id==="egg"){
+    return '<svg viewBox="0 0 300 130" aria-hidden="true">'
+      + [40,105,170,235].map(function(x,i){
+          const y = i%2? 66:44;
+          return '<ellipse cx="'+x+'" cy="'+y+'" rx="30" ry="38" fill="#fff7dd" stroke="#e8b84b" stroke-width="4"/>'
+            + '<text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="27" font-weight="900" fill="#8a6100">'+(i+1)+'</text>';
+        }).join("")
+      + '<path d="M72 50 Q88 34 102 44 M137 72 Q153 88 167 78 M202 50 Q218 34 232 44" fill="none" stroke="#e03131" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M262 92 l5 13 14 1.5 -10.4 9.4 2.9 13.6 L262 122.4 249.5 129.5 252.4 115.9 242 106.5 256 105 Z" fill="#ff6b9d" transform="translate(-6,-16)"/>'
+      + '</svg>';
+  }
+  if(id==="block"){
+    const cube=function(x,y,c1,c2,c3){
+      return '<g transform="translate('+x+','+y+')">'
+        +'<polygon points="0,-26 30,-9 0,8 -30,-9" fill="'+c1+'" stroke="rgba(0,0,0,.18)" stroke-width="2"/>'
+        +'<polygon points="-30,-9 0,8 0,42 -30,25" fill="'+c2+'" stroke="rgba(0,0,0,.18)" stroke-width="2"/>'
+        +'<polygon points="0,8 30,-9 30,25 0,42" fill="'+c3+'" stroke="rgba(0,0,0,.18)" stroke-width="2"/></g>';
+    };
+    return '<svg viewBox="0 0 300 130" aria-hidden="true">'
+      + cube(95,58,"#ffd43b","#fab005","#f08c00")
+      + cube(155,58,"#ffd43b","#fab005","#f08c00")
+      + cube(125,24,"#ffe066","#fcc419","#f59f00")
+      + cube(215,58,"#63e6be","#20c997","#0ca678")
+      + '</svg>';
+  }
+  if(id==="detective"){
+    return '<svg viewBox="0 0 300 130" aria-hidden="true">'
+      + robotSVG(0,0,0,86).replace("<svg ",'<svg x="18" y="16" height="96" ')
+      + robotSVG(1,1,1,86).replace("<svg ",'<svg x="108" y="16" height="96" ')
+      + robotSVG(2,2,2,86).replace("<svg ",'<svg x="198" y="16" height="96" ')
+      + '</svg>';
+  }
+  if(id==="number"){
+    return '<svg viewBox="0 0 300 130" aria-hidden="true">'
+      + '<text x="30" y="86" font-size="58" font-weight="900" fill="#1864ab">20</text>'
+      + '<text x="118" y="86" font-size="58" font-weight="900" fill="#1971c2">16</text>'
+      + '<text x="206" y="86" font-size="58" font-weight="900" fill="#e8590c">?</text>'
+      + '<path d="M40 104 Q150 122 258 104" fill="none" stroke="#1864ab" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>'
+      + '</svg>';
+  }
+  if(id==="life"){
+    return '<svg viewBox="0 0 300 130" aria-hidden="true">'
+      + '<text x="26" y="92" font-size="66">🍎</text>'
+      + '<text x="104" y="92" font-size="66">🍉</text>'
+      + '<text x="182" y="92" font-size="66">🍓</text>'
+      + '<text x="248" y="92" font-size="52">⭐</text>'
+      + '</svg>';
+  }
+  let cells="";
+  const pat=[[1,1,0,1,0,1,1,0],[0,1,1,0,1,0,0,1],[0,0,1,1,0,0,1,1]];
+  for(let r=0;r<3;r++) for(let c=0;c<8;c++){
+    cells+='<rect x="'+(46+c*27)+'" y="'+(28+r*27)+'" width="24" height="24" rx="5" fill="'+(pat[r][c]?"#3d9be9":"#ffffff")+'" stroke="#7aa7d9" stroke-width="2"/>';
+  }
+  return '<svg viewBox="0 0 300 130" aria-hidden="true">'+cells
+    +'<text x="52" y="122" font-size="24" font-weight="900" fill="#3b2a6d">♠ − 3 = ♣</text>'
+    +'<text x="196" y="122" font-size="24" font-weight="900" fill="#e03131">♥</text></svg>';
 }
-function nextQuestion(){index++;if(index>=questions.length){finish();return}render()}
-function finish(){
- show('finish');$('progress').style.width='100%';let count=earnedThis;
- let badge=count>=12?'邏輯小達人':count>=7?'認真探險家':'勇敢挑戰者';badges++;updateStats();
- $('summary').textContent=`這次收集了 ${count} 顆星星！你完成了 8 個任務，真的很棒！`;
- $('earned').innerHTML=`<div class="badge">🏅 ${badge}</div><div class="badge">⭐ +${count} 顆星</div><div class="badge">🧠 完成 8 題</div>`;
+/* ================= question helpers ================= */
+function makeOptions(correct, distractors){
+  // correct/distractors: {key, html, text}; guarantees unique keys
+  const seen = new Set([correct.key]);
+  const opts = [{key:correct.key, html:correct.html, text:correct.text, correct:true}];
+  for(const d of distractors){
+    if(opts.length>=3) break;
+    if(seen.has(d.key)) continue;
+    seen.add(d.key);
+    opts.push({key:d.key, html:d.html, text:d.text, correct:false});
+  }
+  if(opts.length<3) throw new Error("not enough distinct options");
+  return shuffle(opts);
 }
+function numericOptions(answer, candidates){
+  const ds = [];
+  for(const c of candidates){
+    if(c>0 && c!==answer) ds.push({key:"n"+c, html:String(c), text:String(c)});
+  }
+  let extra = 3;
+  while(ds.length<2){ const c=answer+extra; ds.push({key:"n"+c, html:String(c), text:String(c)}); extra++; }
+  return makeOptions({key:"n"+answer, html:String(answer), text:String(answer)}, shuffle(ds));
+}
+
+/* ================= 1. egg path ================= */
+function genEggPath(cols, rows, len){
+  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(let attempt=0; attempt<300; attempt++){
+    const start=[randInt(0,cols-1), randInt(0,rows-1)];
+    const path=[start], used=new Set([start[0]+","+start[1]]);
+    let steps=0;
+    const dfs=function(){
+      if(path.length===len) return true;
+      if(++steps>60000) return false;
+      const cur=path[path.length-1];
+      let nexts=dirs.map(function(d){ return [cur[0]+d[0], cur[1]+d[1]]; })
+        .filter(function(p){ return p[0]>=0&&p[0]<cols&&p[1]>=0&&p[1]<rows&&!used.has(p[0]+","+p[1]); });
+      // Warnsdorff: fewest onward moves first, random tie-break; prefer turns
+      const prev=path.length>1?path[path.length-2]:null;
+      nexts=shuffle(nexts).map(function(p){
+        const onward=dirs.filter(function(d){
+          const q=[p[0]+d[0],p[1]+d[1]];
+          return q[0]>=0&&q[0]<cols&&q[1]>=0&&q[1]<rows&&!used.has(q[0]+","+q[1])&&!(q[0]===cur[0]&&q[1]===cur[1]);
+        }).length;
+        const straight = prev && (p[0]-cur[0]===(cur[0]-prev[0]) && p[1]-cur[1]===(cur[1]-prev[1])) ? 1:0;
+        return {p:p, score:onward*1.1+straight*0.5+Math.random()*2.4};
+      }).sort(function(a,b){return a.score-b.score;}).map(function(o){return o.p;});
+      for(const p of nexts){
+        path.push(p); used.add(p[0]+","+p[1]);
+        if(dfs()) return true;
+        path.pop(); used.delete(p[0]+","+p[1]);
+        if(steps>60000) return false;
+      }
+      return false;
+    };
+    if(dfs()){
+      // count turns; want a bendy path like the original
+      let turns=0;
+      for(let i=2;i<path.length;i++){
+        const d1=[path[i-1][0]-path[i-2][0],path[i-1][1]-path[i-2][1]];
+        const d2=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]];
+        if(d1[0]!==d2[0]||d1[1]!==d2[1]) turns++;
+      }
+      if(turns>=Math.min(4, len-4)) return path;
+    }
+  }
+  return null;
+}
+function eggBoardHTML(path, cols, rows, startNum, clueSet, starIdx, reveal){
+  const cellOf={};
+  path.forEach(function(p,i){ cellOf[p[0]+","+p[1]]=i; });
+  const pts=path.map(function(p){ return ((p[0]+0.5)*100)+","+((p[1]+0.5)*100); }).join(" ");
+  let cells="";
+  for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+    const i=cellOf[x+","+y];
+    if(i===undefined){ cells+='<div class="egg-cell"></div>'; continue; }
+    const val=startNum+i;
+    let inner="", cls="egg";
+    if(i===starIdx && !reveal){ cls+=" star-egg"; inner="★"; }
+    else if(reveal || clueSet.has(i)){
+      inner=String(val);
+      if(i===starIdx){ cls+=" star-egg"; inner=String(val)+'<span class="mini-star">★</span>'; }
+    }
+    let arrow="";
+    if(i===0 && path.length>1){
+      const dx=path[1][0]-path[0][0], dy=path[1][1]-path[0][1];
+      const ch = dx===1?"→":dx===-1?"←":dy===1?"↓":"↑";
+      arrow='<span class="arrow">'+ch+'</span>';
+    }
+    cells+='<div class="egg-cell"><div class="'+cls+'">'+inner+arrow+'</div></div>';
+  }
+  return '<div class="egg-board" style="aspect-ratio:'+cols+'/'+rows+'">'
+    +'<svg class="path-svg" viewBox="0 0 '+(cols*100)+' '+(rows*100)+'" preserveAspectRatio="none" aria-hidden="true">'
+    +'<polyline points="'+pts+'" fill="none" stroke="#f08c00" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round" opacity="0.55"/></svg>'
+    +'<div class="egg-grid" style="grid-template-columns:repeat('+cols+',1fr);grid-template-rows:repeat('+rows+',1fr)">'+cells+'</div></div>';
+}
+function genEgg(diff){
+  let cols,rows,len,startNum,clueStep,starMin;
+  if(diff==="easy"){ cols=4; rows=3; len=randInt(9,11); startNum=1; clueStep=3; starMin=4; }
+  else if(diff==="medium"){ cols=5; rows=4; len=randInt(16,20); startNum=1; clueStep=5; starMin=8; }
+  else { cols=5; rows=5; len=randInt(20,24); startNum=randInt(6,14); clueStep=6; starMin=11; }
+  let path=null;
+  while(!path) path=genEggPath(cols,rows,len);
+  const starIdx=randInt(starMin, len-2);
+  const clueSet=new Set([0,1]);
+  for(let i=clueStep;i<len;i+=clueStep){ if(i!==starIdx) clueSet.add(i); }
+  if(len-1!==starIdx) clueSet.add(len-1);
+  clueSet.delete(starIdx);
+  const answer=startNum+starIdx;
+  // nearest clue before the star, for the explanation
+  let prevClue=0;
+  clueSet.forEach(function(i){ if(i<starIdx && i>prevClue) prevClue=i; });
+  const seq=[];
+  for(let i=prevClue;i<=starIdx;i++) seq.push(startNum+i);
+  const clueVals=Array.from(clueSet).map(function(i){return startNum+i;});
+  return {
+    type:"egg",
+    prompt:"星星那顆蛋是幾號？",
+    sub:"數字照著小路一顆一顆往前數，從 "+startNum+" 開始，跟著紅色箭頭走！",
+    speech:"星星那顆蛋是幾號？數字照著小路一顆一顆往前數，從"+startNum+"開始，跟著紅色箭頭走。",
+    hint:"用手指點著蛋，從有數字的蛋開始，一顆一顆往前數，數到星星就停下來。",
+    visual:eggBoardHTML(path,cols,rows,startNum,clueSet,starIdx,false),
+    reveal:eggBoardHTML(path,cols,rows,startNum,clueSet,starIdx,true),
+    options:numericOptions(answer,[answer-1,answer+1,answer-2,answer+2,answer-3,answer+3]
+      .concat(clueVals.filter(function(v){ return Math.abs(v-answer)<=3; }))),
+    answerText:String(answer),
+    explanation:"從 "+(startNum+prevClue)+" 開始沿著小路數："+seq.join(" → ")+"，所以星星蛋是 <b>"+answer+"</b> 號。"
+  };
+}
+/* ================= 2a. cubes ================= */
+function voxelKey(v){ return v[0]+","+v[1]+","+v[2]; }
+function normalizeShape(shape){
+  const min=[0,1,2].map(function(a){ return Math.min.apply(null, shape.map(function(v){return v[a];})); });
+  return shape.map(function(v){ return [v[0]-min[0],v[1]-min[1],v[2]-min[2]]; })
+    .map(voxelKey).sort().join(";");
+}
+// all 24 proper rotations of a cube
+const ROTATIONS=(function(){
+  const mats=[];
+  const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  function permSign(p){
+    let inv=0;
+    for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) if(p[i]>p[j]) inv++;
+    return inv%2?-1:1;
+  }
+  for(const p of perms) for(let s=0;s<8;s++){
+    const signs=[(s&1)?-1:1,(s&2)?-1:1,(s&4)?-1:1];
+    if(permSign(p)*signs[0]*signs[1]*signs[2]!==1) continue;
+    mats.push({p:p,signs:signs});
+  }
+  return mats;
+})();
+function canonicalShape(shape){
+  let best=null;
+  for(const m of ROTATIONS){
+    const rotated=shape.map(function(v){
+      return [m.signs[0]*v[m.p[0]], m.signs[1]*v[m.p[1]], m.signs[2]*v[m.p[2]]];
+    });
+    const key=normalizeShape(rotated);
+    if(best===null||key<best) best=key;
+  }
+  return best;
+}
+function shapesEquivalent(a,b){ return canonicalShape(a)===canonicalShape(b); }
+function shapeConnected(shape){
+  const set=new Set(shape.map(voxelKey));
+  const seen=new Set([voxelKey(shape[0])]);
+  const stack=[shape[0]];
+  const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  while(stack.length){
+    const v=stack.pop();
+    for(const d of dirs){
+      const n=[v[0]+d[0],v[1]+d[1],v[2]+d[2]];
+      const k=voxelKey(n);
+      if(set.has(k)&&!seen.has(k)){ seen.add(k); stack.push(n); }
+    }
+  }
+  return seen.size===shape.length;
+}
+function genCubeShape(n){
+  const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1]];
+  for(let attempt=0;attempt<500;attempt++){
+    const shape=[[0,0,0]];
+    const used=new Set(["0,0,0"]);
+    while(shape.length<n){
+      const frontier=[];
+      for(const v of shape) for(const d of dirs){
+        const p=[v[0]+d[0],v[1]+d[1],v[2]+d[2]];
+        if(p[2]>2||Math.abs(p[0])>2||Math.abs(p[1])>2) continue;
+        if(used.has(voxelKey(p))) continue;
+        // support: a floating cube needs one below (except ground layer)
+        if(p[2]>0 && !used.has(p[0]+","+p[1]+","+(p[2]-1))) continue;
+        frontier.push(p);
+      }
+      if(!frontier.length) break;
+      // weight: stacking and branching a bit more likely
+      const weighted=[];
+      for(const p of frontier){ weighted.push(p); if(p[2]>0) weighted.push(p); }
+      const pick=choice(weighted);
+      shape.push(pick); used.add(voxelKey(pick));
+    }
+    if(shape.length<n) continue;
+    const maxZ=Math.max.apply(null,shape.map(function(v){return v[2];}));
+    const footprint=new Set(shape.map(function(v){return v[0]+","+v[1];})).size;
+    if(maxZ<1||footprint<3) continue;
+    // must be chiral enough that its mirror is a different shape
+    const mirror=shape.map(function(v){return [-v[0],v[1],v[2]];});
+    if(shapesEquivalent(shape,mirror)) continue;
+    return shape;
+  }
+  return [[0,0,0],[1,0,0],[1,1,0],[1,1,1],[2,1,0]];
+}
+function rotateZ(shape,k){
+  let s=shape;
+  for(let i=0;i<k;i++) s=s.map(function(v){ return [-v[1],v[0],v[2]]; });
+  return s;
+}
+function moveOneCube(shape){
+  const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  const candidates=[];
+  for(let i=0;i<shape.length;i++){
+    const rest=shape.filter(function(_,j){return j!==i;});
+    if(rest.length>1 && !shapeConnected(rest)) continue;
+    const restSet=new Set(rest.map(voxelKey));
+    for(const v of rest) for(const d of dirs){
+      const p=[v[0]+d[0],v[1]+d[1],v[2]+d[2]];
+      if(p[2]<0||p[2]>2||Math.abs(p[0])>2||Math.abs(p[1])>2) continue;
+      if(restSet.has(voxelKey(p))) continue;
+      if(p[2]>0 && !restSet.has(p[0]+","+p[1]+","+(p[2]-1))) continue;
+      const cand=rest.concat([p]);
+      if(shapesEquivalent(shape,cand)) continue;
+      candidates.push(cand);
+    }
+  }
+  return candidates.length?choice(candidates):null;
+}
+const CUBE_COLORS=[
+  {top:"#ffd43b",left:"#fab005",right:"#f08c00"},
+  {top:"#63e6be",left:"#20c997",right:"#0ca678"},
+  {top:"#ffa8a8",left:"#ff8787",right:"#fa5252"},
+  {top:"#a5d8ff",left:"#74c0fc",right:"#339af0"},
+  {top:"#d0bfff",left:"#b197fc",right:"#845ef7"}
+];
+function cubeSVG(shape, color, width){
+  const w=30, h=w*0.577, vh=w*1.155;
+  const sorted=shape.slice().sort(function(a,b){
+    return (a[0]+a[1])-(b[0]+b[1]) || a[2]-b[2];
+  });
+  let polys="", minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  const parts=[];
+  for(const v of sorted){
+    const cx=(v[0]-v[1])*w, cy=(v[0]+v[1])*h - v[2]*vh;
+    const top=[[cx,cy-h],[cx+w,cy],[cx,cy+h],[cx-w,cy]];
+    const left=[[cx-w,cy],[cx,cy+h],[cx,cy+h+vh],[cx-w,cy+vh]];
+    const right=[[cx,cy+h],[cx+w,cy],[cx+w,cy+vh],[cx,cy+h+vh]];
+    for(const poly of [top,left,right]) for(const pt of poly){
+      minX=Math.min(minX,pt[0]); maxX=Math.max(maxX,pt[0]);
+      minY=Math.min(minY,pt[1]); maxY=Math.max(maxY,pt[1]);
+    }
+    const fmt=function(poly){ return poly.map(function(pt){return pt[0].toFixed(1)+","+pt[1].toFixed(1);}).join(" "); };
+    parts.push(
+      '<polygon points="'+fmt(left)+'" fill="'+color.left+'" stroke="rgba(0,0,0,.22)" stroke-width="2" stroke-linejoin="round"/>'
+      +'<polygon points="'+fmt(right)+'" fill="'+color.right+'" stroke="rgba(0,0,0,.22)" stroke-width="2" stroke-linejoin="round"/>'
+      +'<polygon points="'+fmt(top)+'" fill="'+color.top+'" stroke="rgba(0,0,0,.22)" stroke-width="2" stroke-linejoin="round"/>'
+    );
+  }
+  polys=parts.join("");
+  const pad=8, vw=(maxX-minX)+pad*2, vhgt=(maxY-minY)+pad*2;
+  return '<svg viewBox="'+(minX-pad)+' '+(minY-pad)+' '+vw+' '+vhgt+'" width="'+width+'" role="img" aria-label="積木造型">'+polys+'</svg>';
+}
+function genCube(diff){
+  const color=choice(CUBE_COLORS);
+  if(diff==="easy"){
+    const n=randInt(4,6);
+    const shape=genCubeShape(n);
+    const layers={};
+    shape.forEach(function(v){ layers[v[2]]=(layers[v[2]]||0)+1; });
+    const layerTxt=Object.keys(layers).sort().map(function(z){
+      return (z==="0"?"最下面":"上面")+"有 "+layers[z]+" 顆";
+    }).join("，");
+    return {
+      type:"cubeCount",
+      prompt:"這組積木一共有幾顆？",
+      sub:"小心喔，有些積木被擋在後面或下面，也要算進去！",
+      speech:"這組積木一共有幾顆？小心，有些積木被擋在後面或下面，也要算進去。",
+      hint:"先數最下面一層，再數上面一層，兩層加起來。",
+      visual:cubeSVG(shape,color,255),
+      options:numericOptions(n,[n-1,n+1,n+2]),
+      answerText:n+" 顆",
+      explanation:layerTxt+"，加起來一共是 <b>"+n+"</b> 顆。"
+    };
+  }
+  const n = diff==="medium"?5:randInt(6,7);
+  let shape, mirror, moved;
+  do{
+    shape=genCubeShape(n);
+    mirror=shape.map(function(v){return [-v[0],v[1],v[2]];});
+    moved=moveOneCube(shape);
+  }while(!moved || shapesEquivalent(mirror,moved));
+  const correctShape=rotateZ(shape,randInt(1,3));
+  const mirrorShape=rotateZ(mirror,randInt(0,3));
+  const movedShape=rotateZ(moved,randInt(0,3));
+  const topCount=shape.filter(function(v){return v[2]>0;}).length;
+  return {
+    type:"cubeSame",
+    prompt:"哪一組和上面一樣？",
+    sub:"同一組積木轉個方向，形狀一模一樣的才是喔！照鏡子的不算。",
+    speech:"哪一組和上面的是同一組積木？把它轉個方向看，形狀一模一樣的才是。",
+    hint:"先數有幾顆，再看最高的那顆在哪個角落，慢慢比一比。",
+    visual:cubeSVG(shape,color,225),
+    options:makeOptions(
+      {key:"same", html:cubeSVG(correctShape,color,150), text:"積木造型"},
+      [
+        {key:"mirror", html:cubeSVG(mirrorShape,color,150), text:"積木造型"},
+        {key:"moved", html:cubeSVG(movedShape,color,150), text:"積木造型"}
+      ]
+    ),
+    answerText:"和題目同一組的那個（轉個方向就一樣）",
+    explanation:"題目這組有 "+n+" 顆，上面疊了 "+topCount+" 顆。正確答案只是轉了方向，形狀完全一樣；另外兩個，一個像照鏡子，一個有一顆積木的位置不一樣。"
+  };
+}
+/* ================= 2b. puzzle star ================= */
+const PIECE_COLORS=[
+  {name:"藍色",hex:"#4dabf7"},{name:"紅色",hex:"#ff6b6b"},{name:"綠色",hex:"#51cf66"},
+  {name:"紫色",hex:"#9775fa"},{name:"橘色",hex:"#ffa94d"},{name:"粉紅色",hex:"#f783ac"}
+];
+function polyCanonical(cells){
+  // congruence under rotation AND reflection (a paper piece can be flipped)
+  const transforms=[
+    function(x,y){return [x,y];}, function(x,y){return [-y,x];},
+    function(x,y){return [-x,-y];}, function(x,y){return [y,-x];},
+    function(x,y){return [-x,y];}, function(x,y){return [x,-y];},
+    function(x,y){return [y,x];}, function(x,y){return [-y,-x];}
+  ];
+  let best=null;
+  for(const t of transforms){
+    const moved=cells.map(function(c){ return t(c[0],c[1]); });
+    const minX=Math.min.apply(null,moved.map(function(c){return c[0];}));
+    const minY=Math.min.apply(null,moved.map(function(c){return c[1];}));
+    const key=moved.map(function(c){return (c[0]-minX)+","+(c[1]-minY);}).sort().join(";");
+    if(best===null||key<best) best=key;
+  }
+  return best;
+}
+function partitionBoard(cols,rows,pieceCount,pieceSize){
+  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(let attempt=0;attempt<400;attempt++){
+    // spread-out seeds
+    const seeds=[];
+    let guard=0;
+    while(seeds.length<pieceCount && guard++<500){
+      const s=[randInt(0,cols-1),randInt(0,rows-1)];
+      if(seeds.some(function(o){ return Math.abs(o[0]-s[0])+Math.abs(o[1]-s[1])<2; })) continue;
+      seeds.push(s);
+    }
+    if(seeds.length<pieceCount) continue;
+    const owner={};
+    const pieces=seeds.map(function(s,i){ owner[s[0]+","+s[1]]=i; return [s]; });
+    let assigned=pieceCount;
+    let stuck=false;
+    while(assigned<cols*rows){
+      const order=shuffle(pieces.map(function(_,i){return i;}))
+        .filter(function(i){ return pieces[i].length<pieceSize; });
+      let progressed=false;
+      for(const i of order){
+        const frontier=[];
+        for(const c of pieces[i]) for(const d of dirs){
+          const p=[c[0]+d[0],c[1]+d[1]];
+          if(p[0]<0||p[0]>=cols||p[1]<0||p[1]>=rows) continue;
+          if(owner[p[0]+","+p[1]]!==undefined) continue;
+          frontier.push(p);
+        }
+        if(frontier.length){
+          const pick=choice(frontier);
+          owner[pick[0]+","+pick[1]]=i;
+          pieces[i].push(pick);
+          assigned++; progressed=true;
+          break;
+        }
+      }
+      if(!progressed){ stuck=true; break; }
+    }
+    if(stuck) continue;
+    if(pieces.some(function(p){ return p.length!==pieceSize; })) continue;
+    return {pieces:pieces, owner:owner};
+  }
+  return null;
+}
+function shapeGridHTML(cells){
+  let cs=cells;
+  const rot=randInt(0,3);
+  for(let i=0;i<rot;i++) cs=cs.map(function(c){ return [-c[1],c[0]]; });
+  const minX=Math.min.apply(null,cs.map(function(c){return c[0];}));
+  const minY=Math.min.apply(null,cs.map(function(c){return c[1];}));
+  const norm=cs.map(function(c){ return [c[0]-minX,c[1]-minY]; });
+  const w=Math.max.apply(null,norm.map(function(c){return c[0];}))+1;
+  const h=Math.max.apply(null,norm.map(function(c){return c[1];}))+1;
+  let rects="";
+  for(const c of norm){
+    rects+='<rect x="'+(c[0]*34+2)+'" y="'+(c[1]*34+2)+'" width="30" height="30" rx="7" fill="#5f7fb8" stroke="#47679c" stroke-width="3"/>';
+  }
+  return '<svg viewBox="0 0 '+(w*34)+' '+(h*34)+'" width="'+Math.min(150,w*34)+'" role="img" aria-label="拼圖片形狀">'+rects+'</svg>';
+}
+function modifiedPolyomino(cells){
+  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  const targetKey=polyCanonical(cells);
+  const candidates=[];
+  for(let i=0;i<cells.length;i++){
+    const rest=cells.filter(function(_,j){return j!==i;});
+    const restSet=new Set(rest.map(function(c){return c[0]+","+c[1];}));
+    // rest must stay connected
+    const seen=new Set([rest[0][0]+","+rest[0][1]]);
+    const stack=[rest[0]];
+    while(stack.length){
+      const c=stack.pop();
+      for(const d of dirs){
+        const n=[c[0]+d[0],c[1]+d[1]], k=n[0]+","+n[1];
+        if(restSet.has(k)&&!seen.has(k)){ seen.add(k); stack.push(n); }
+      }
+    }
+    if(seen.size!==rest.length) continue;
+    for(const c of rest) for(const d of dirs){
+      const p=[c[0]+d[0],c[1]+d[1]];
+      if(restSet.has(p[0]+","+p[1])) continue;
+      const cand=rest.concat([p]);
+      if(polyCanonical(cand)===targetKey) continue;
+      candidates.push(cand);
+    }
+  }
+  return candidates.length?choice(candidates):null;
+}
+function puzzleBoardHTML(cols,rows,owner,colors,starCell,targetIdx,reveal){
+  let html="";
+  for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+    const idx=owner[x+","+y];
+    let cls="puz-cell";
+    if(reveal && idx!==targetIdx) cls+=" faded";
+    if(reveal && idx===targetIdx) cls+=" target";
+    const star=(x===starCell[0]&&y===starCell[1])?"★":"";
+    html+='<div class="'+cls+'" style="background:'+colors[idx].hex+'">'+star+'</div>';
+  }
+  return '<div class="puz-board" style="grid-template-columns:repeat('+cols+',1fr)">'+html+'</div>';
+}
+function genPuzzle(diff){
+  let cols,rows,pieceCount,pieceSize;
+  if(diff==="easy"){ cols=4; rows=3; pieceCount=3; pieceSize=4; }
+  else if(diff==="medium"){ cols=5; rows=4; pieceCount=4; pieceSize=5; }
+  else { cols=6; rows=5; pieceCount=5; pieceSize=6; }
+  let board=null, targetIdx=0, distractors=[];
+  for(let attempt=0;attempt<200 && !board;attempt++){
+    const b=partitionBoard(cols,rows,pieceCount,pieceSize);
+    if(!b) continue;
+    const ti=randInt(0,pieceCount-1);
+    const targetKey=polyCanonical(b.pieces[ti]);
+    const ds=[];
+    const usedKeys=new Set([targetKey]);
+    for(let i=0;i<pieceCount;i++){
+      if(i===ti) continue;
+      const k=polyCanonical(b.pieces[i]);
+      if(usedKeys.has(k)) continue;
+      usedKeys.add(k);
+      ds.push(b.pieces[i]);
+    }
+    let guard=0;
+    while(ds.length<2 && guard++<20){
+      const m=modifiedPolyomino(b.pieces[ti]);
+      if(!m) break;
+      const k=polyCanonical(m);
+      if(usedKeys.has(k)) continue;
+      usedKeys.add(k);
+      ds.push(m);
+    }
+    if(ds.length<2) continue;
+    board=b; targetIdx=ti; distractors=ds.slice(0,2);
+  }
+  const colors=shuffle(PIECE_COLORS).slice(0,pieceCount);
+  const starCell=choice(board.pieces[targetIdx]);
+  return {
+    type:"puzzle",
+    prompt:"星星在哪一片拼圖上？",
+    sub:"選出星星所在的那一片形狀，轉個方向也算同一片喔！",
+    speech:"星星在哪一片拼圖上？選出星星所在的那一片形狀。",
+    hint:"先找到星星在哪個顏色，再看那一片有幾格、長什麼樣子。",
+    visual:puzzleBoardHTML(cols,rows,board.owner,colors,starCell,targetIdx,false),
+    reveal:puzzleBoardHTML(cols,rows,board.owner,colors,starCell,targetIdx,true),
+    options:makeOptions(
+      {key:"target", html:shapeGridHTML(board.pieces[targetIdx]), text:"拼圖片形狀"},
+      distractors.map(function(d,i){ return {key:"d"+i, html:shapeGridHTML(d), text:"拼圖片形狀"}; })
+    ),
+    answerText:colors[targetIdx].name+"那一片的形狀",
+    explanation:"星星在 <b>"+colors[targetIdx].name+"</b> 那一片上，它一共有 "+pieceSize+" 格。把其他顏色變淡，剩下的就是它的形狀。"
+  };
+}
+/* ================= 3a. blue-white pattern ================= */
+function patternBoardHTML(period, shown, reveal){
+  const p=period.length;
+  const total=shown+1;
+  let html="";
+  for(let r=0;r<3;r++){
+    for(let c=0;c<total;c++){
+      if(c===shown){
+        if(reveal){
+          const bit=period[shown%p][r];
+          html+='<div class="pat-cell '+(bit?"blue":"")+' answer" style="background:'+(bit?"#51cf66":"#d3f9d8")+'"></div>';
+        }else{
+          html+='<div class="pat-cell q">?</div>';
+        }
+      }else{
+        const bit=period[c%p][r];
+        let cls="pat-cell"+(bit?" blue":"");
+        if(reveal) cls+= (Math.floor(c/p)%2===0)?" grp-a":" grp-b";
+        html+='<div class="'+cls+'"></div>';
+      }
+    }
+  }
+  return '<div class="pat-grid" style="grid-template-columns:repeat('+total+',1fr)">'+html+'</div>';
+}
+function patColumnHTML(col){
+  let html="";
+  for(let r=0;r<3;r++) html+='<div class="pat-cell'+(col[r]?" blue":"")+'"></div>';
+  return '<div class="pat-col">'+html+'</div>';
+}
+function colWords(col){
+  const pos=["上面","中間","下面"];
+  return col.map(function(b,i){ return pos[i]+(b?"藍色":"白色"); }).join("、");
+}
+function genPattern(diff){
+  const p = diff==="easy"?2:diff==="medium"?3:4;
+  const allCols=[];
+  for(let mask=1;mask<7;mask++) allCols.push([(mask>>2)&1,(mask>>1)&1,mask&1]);
+  let period=null;
+  for(let attempt=0;attempt<200 && !period;attempt++){
+    const cand=shuffle(allCols).slice(0,p); // distinct columns => minimal period is exactly p
+    // every row must contain both blue and white, so no row looks blank/full
+    const rowsOk=[0,1,2].every(function(r){
+      const bits=cand.map(function(c){return c[r];});
+      return bits.indexOf(0)>=0 && bits.indexOf(1)>=0;
+    });
+    if(rowsOk) period=cand;
+  }
+  if(!period) period=shuffle(allCols).slice(0,p);
+  const shown = p*2 + randInt(1,p);
+  const answerCol=period[shown%p];
+  const keyOf=function(c){ return c.join(""); };
+  const distractors=[];
+  const flipOrders=shuffle([0,1,2]);
+  for(const f of flipOrders){
+    const c=answerCol.slice(); c[f]=1-c[f];
+    if(keyOf(c)!==keyOf(answerCol) && !distractors.some(function(d){return keyOf(d)===keyOf(c);}))
+      distractors.push(c);
+    if(distractors.length>=2) break;
+  }
+  return {
+    type:"pattern",
+    prompt:"下一個直欄會長什麼樣子？",
+    sub:"藍白格子照著規律一直重複，問號那一欄應該是？",
+    speech:"下一個直欄會長什麼樣子？藍白格子照著規律一直重複，問號那一欄應該是什麼樣子？",
+    hint:"找找看：哪幾欄是一組，一直重複出現？用手指一組一組圈起來。",
+    visual:patternBoardHTML(period,shown,false),
+    reveal:patternBoardHTML(period,shown,true),
+    options:makeOptions(
+      {key:keyOf(answerCol), html:patColumnHTML(answerCol), text:colWords(answerCol)},
+      distractors.map(function(d){ return {key:keyOf(d), html:patColumnHTML(d), text:colWords(d)}; })
+    ),
+    answerText:colWords(answerCol),
+    explanation:"每 "+p+" 欄是一組，一直重複（橘色框和紫色框就是一組一組）。問號是第 "+(shown+1)+" 欄，和第 "+(shown%p+1)+" 欄一樣：<b>"+colWords(answerCol)+"</b>。"
+  };
+}
+
+/* ================= 3b. symbol equations ================= */
+const SYMBOLS=[
+  {g:"♠",name:"黑桃",color:"#26324a"},
+  {g:"♣",name:"梅花",color:"#2b8a3e"},
+  {g:"♥",name:"愛心",color:"#e03131"},
+  {g:"★",name:"星星",color:"#f08c00"},
+  {g:"●",name:"圓點",color:"#1971c2"},
+  {g:"◆",name:"菱形",color:"#845ef7"},
+  {g:"▲",name:"三角形",color:"#0ca678"}
+];
+function symHTML(s){
+  return '<span class="sym" style="color:'+s.color+'">'+s.g+'</span>';
+}
+function genSymbol(diff){
+  const steps = diff==="easy"?1:diff==="medium"?2:3;
+  const maxVal = diff==="easy"?9:diff==="medium"?12:18;
+  const maxDiff = diff==="hard"?9:6;
+  const syms=shuffle(SYMBOLS).slice(0,steps);
+  // values of each symbol, all positive, neighbours differ by 1..maxDiff
+  let values=null, finalVal=0;
+  for(let attempt=0;attempt<1000 && !values;attempt++){
+    const vs=[randInt(2,maxVal)];
+    for(let i=1;i<steps;i++){
+      let v, guard=0;
+      do{ v=randInt(2,maxVal); guard++; }
+      while((v===vs[i-1]||Math.abs(v-vs[i-1])>maxDiff)&&guard<100);
+      if(v===vs[i-1]) break;
+      vs.push(v);
+    }
+    if(vs.length<steps) continue;
+    if(new Set(vs).size!==vs.length) continue; // each symbol a different number
+    const last=vs[steps-1];
+    let r, guard2=0;
+    do{ r=randInt(1,20); guard2++; }
+    while((r===last||Math.abs(r-last)>maxDiff)&&guard2<100);
+    if(r===last) continue;
+    values=vs; finalVal=r;
+  }
+  // build equations: eq i relates values[i] to (values[i+1] or finalVal)
+  const equations=[];
+  for(let i=0;i<steps;i++){
+    const v=values[i];
+    const next=(i<steps-1)?values[i+1]:finalVal;
+    const nextHTML=(i<steps-1)?symHTML(syms[i+1]):String(finalVal);
+    const nextName=(i<steps-1)?syms[i+1].name:String(finalVal);
+    let form, html, speech, solveText;
+    if(v<next){
+      const d=next-v;
+      form="add";
+      html=symHTML(syms[i])+" + "+d+" = "+nextHTML;
+      speech=syms[i].name+"加"+d+"等於"+nextName;
+      solveText=symHTML(syms[i])+" = "+next+" − "+d+" = <b>"+v+"</b>";
+    }else if(Math.random()<0.4 && v+next<=20){
+      const c=v+next;
+      form="constSub";
+      html=c+" − "+symHTML(syms[i])+" = "+nextHTML;
+      speech=c+"減"+syms[i].name+"等於"+nextName;
+      solveText=symHTML(syms[i])+" = "+c+" − "+next+" = <b>"+v+"</b>";
+    }else{
+      const d=v-next;
+      form="sub";
+      html=symHTML(syms[i])+" − "+d+" = "+nextHTML;
+      speech=syms[i].name+"減"+d+"等於"+nextName;
+      solveText=symHTML(syms[i])+" = "+next+" + "+d+" = <b>"+v+"</b>";
+    }
+    equations.push({html:html,speech:speech,solveText:solveText,form:form});
+  }
+  const answer=values[0];
+  const eqsHTML='<div class="eqs">'
+    + equations.map(function(e){ return '<div class="eq">'+e.html+'</div>'; }).join("")
+    + '<div class="eq ask">'+symHTML(syms[0])+' = ?</div></div>';
+  // explanation: solve from the last equation backwards
+  const solveSteps=[];
+  for(let i=steps-1;i>=0;i--){
+    solveSteps.push((i===steps-1?"先看最後一條":"再往上一條")+"："+equations[i].solveText);
+  }
+  return {
+    type:"symbol",
+    prompt:syms[0].g+" 是多少？",
+    sub:steps===1?"想一想，什麼數字放進去會剛剛好？":"從最後一條開始，倒著一步一步算！",
+    speech:syms[0].name+"是多少？算式是："+equations.map(function(e){return e.speech;}).join("。")+"。從最後一條開始倒著算。",
+    hint:steps===1?"把答案想成一個藏起來的數字，試試看哪個數字放進去剛剛好。":"最後一條只有一個符號不知道，先算它，再慢慢往上算。",
+    visual:eqsHTML,
+    options:numericOptions(answer,[answer-1,answer+1,answer-2,answer+2].concat(values.slice(1))),
+    answerText:syms[0].g+" = "+answer,
+    explanation:solveSteps.join("。<br>")+"。所以 "+symHTML(syms[0])+" = <b>"+answer+"</b>。"
+  };
+}
+
+/* ================= 4a. robot matrix ================= */
+const ROBOT_BODY=["長方形身體","半圓形身體","三角形身體"];
+const ROBOT_ARM=["手往上舉","手平平伸","手往下垂"];
+const ROBOT_FEET=["輪子腳","鞋子腳","直直的腳"];
+function robotSVG(body,arm,feet,width){
+  const c="#1971c2";
+  let arms="";
+  if(arm===0) arms='<path d="M50 42 L27 24 M50 42 L73 24" stroke="'+c+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  else if(arm===1) arms='<path d="M50 42 L22 42 M50 42 L78 42" stroke="'+c+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  else arms='<path d="M50 42 L29 60 M50 42 L71 60" stroke="'+c+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  let bodyShape="";
+  if(body===0) bodyShape='<rect x="27" y="48" width="46" height="30" rx="4" fill="#e7f5ff" stroke="'+c+'" stroke-width="4"/>';
+  else if(body===1) bodyShape='<path d="M25 78 A25 25 0 0 1 75 78 Z" fill="#e7f5ff" stroke="'+c+'" stroke-width="4" stroke-linejoin="round"/>';
+  else bodyShape='<polygon points="50,45 77,80 23,80" fill="#e7f5ff" stroke="'+c+'" stroke-width="4" stroke-linejoin="round"/>';
+  let feetShape="";
+  if(feet===0){
+    feetShape='<path d="M40 79 L36 90 M60 79 L64 90" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>'
+      +'<circle cx="34" cy="97" r="8" fill="#fff" stroke="'+c+'" stroke-width="4"/>'
+      +'<circle cx="66" cy="97" r="8" fill="#fff" stroke="'+c+'" stroke-width="4"/>';
+  }else if(feet===1){
+    feetShape='<path d="M40 79 L40 94 M60 79 L60 94" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>'
+      +'<path d="M28 103 Q28 94 40 94 L50 94 Q54 94 54 103 Z" fill="'+c+'"/>'
+      +'<path d="M48 103 Q48 94 60 94 L70 94 Q74 94 74 103 Z" fill="'+c+'" transform="translate(2,0)"/>';
+  }else{
+    feetShape='<path d="M40 79 L40 102 M60 79 L60 102 M31 102 L49 102 M51 102 L69 102" stroke="'+c+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  }
+  return '<svg viewBox="0 0 100 112" width="'+width+'" role="img" aria-label="小機器人">'
+    +arms
+    +'<circle cx="50" cy="15" r="11" fill="'+c+'"/>'
+    +'<path d="M50 26 L50 48" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>'
+    +bodyShape+feetShape+'</svg>';
+}
+function latinSquare(){
+  const rowPerm=shuffle([0,1,2]), colPerm=shuffle([0,1,2]), symPerm=shuffle([0,1,2]);
+  const grid=[];
+  for(let r=0;r<3;r++){ grid.push([]); for(let cix=0;cix<3;cix++){
+    grid[r].push(symPerm[(rowPerm[r]+colPerm[cix])%3]);
+  }}
+  return grid;
+}
+function genRobot(diff){
+  const bodies=latinSquare(), arms=latinSquare(), feets=latinSquare();
+  const mr = diff==="easy"?2:randInt(0,2);
+  const mc = diff==="easy"?1:randInt(0,2);
+  const ans={body:bodies[mr][mc], arm:arms[mr][mc], feet:feets[mr][mc]};
+  const keyOf=function(x){ return x.body+"-"+x.arm+"-"+x.feet; };
+  const distractors=[];
+  const attrs=["body","arm","feet"];
+  const order=shuffle(attrs);
+  for(let i=0;i<2;i++){
+    const d={body:ans.body,arm:ans.arm,feet:ans.feet};
+    const changeCount = diff==="easy"?2:1;
+    for(let j=0;j<changeCount;j++){
+      const a=order[(i+j)%3];
+      d[a]=(ans[a]+randInt(1,2))%3;
+    }
+    if(keyOf(d)===keyOf(ans)||distractors.some(function(x){return keyOf(x)===keyOf(d);})) { i--; continue; }
+    distractors.push(d);
+  }
+  let cells="";
+  for(let r=0;r<3;r++) for(let cix=0;cix<3;cix++){
+    if(r===mr&&cix===mc){
+      cells+='<div class="robot-cell missing"><span class="big-q">?</span></div>';
+    }else{
+      cells+='<div class="robot-cell">'+robotSVG(bodies[r][cix],arms[r][cix],feets[r][cix],86)+'</div>';
+    }
+  }
+  const board='<div class="robot-grid">'+cells+'</div>';
+  let revealCells="";
+  for(let r=0;r<3;r++) for(let cix=0;cix<3;cix++){
+    const hl=(r===mr&&cix===mc)?' hl':'';
+    revealCells+='<div class="robot-cell'+hl+'">'+robotSVG(bodies[r][cix],arms[r][cix],feets[r][cix],86)+'</div>';
+  }
+  const rowOthers=[0,1,2].filter(function(cix){return cix!==mc;});
+  const desc=function(x){ return ROBOT_BODY[x.body]+"、"+ROBOT_ARM[x.arm]+"、"+ROBOT_FEET[x.feet]; };
+  return {
+    type:"robot",
+    prompt:"問號那格要放哪個小機器人？",
+    sub:"每一列、每一行，三種身體、三種手、三種腳都各出現一次喔！",
+    speech:"問號那格要放哪個小機器人？每一列每一行，三種身體、三種手、三種腳都各出現一次。",
+    hint:"先看問號那一列：身體還缺哪一種？手還缺哪一種？腳還缺哪一種？",
+    visual:board,
+    reveal:'<div class="robot-grid">'+revealCells+'</div>',
+    options:makeOptions(
+      {key:keyOf(ans), html:robotSVG(ans.body,ans.arm,ans.feet,104), text:desc(ans)},
+      distractors.map(function(d){ return {key:keyOf(d), html:robotSVG(d.body,d.arm,d.feet,104), text:desc(d)}; })
+    ),
+    answerText:desc(ans),
+    explanation:"看問號那一列：身體已經有"+ROBOT_BODY[bodies[mr][rowOthers[0]]].replace("身體","")+"和"+ROBOT_BODY[bodies[mr][rowOthers[1]]].replace("身體","")
+      +"，還缺<b>"+ROBOT_BODY[ans.body]+"</b>；手還缺<b>"+ROBOT_ARM[ans.arm]+"</b>；腳還缺<b>"+ROBOT_FEET[ans.feet]+"</b>。合起來就是答案那個小機器人！"
+  };
+}
+
+/* ================= 4b. mirror reflection ================= */
+function segKey(a,b){
+  const s1=a[0]+","+a[1], s2=b[0]+","+b[1];
+  return s1<s2?s1+"|"+s2:s2+"|"+s1;
+}
+function shapeSegKey(segs){ return segs.map(function(s){return segKey(s[0],s[1]);}).sort().join(";"); }
+function mirrorBoardSVG(n,segs,rightSegs,width){
+  const cell=54, pad=26;
+  const w=pad*2+cell*(n-1), h=pad*2+cell*(n-1);
+  const mirrorX=w+22;
+  const totalW=mirrorX+14+w;
+  function grid(ox,segsToDraw,color){
+    let out="";
+    for(const s of segsToDraw){
+      out+='<line x1="'+(ox+pad+s[0][0]*cell)+'" y1="'+(pad+s[0][1]*cell)+'" x2="'+(ox+pad+s[1][0]*cell)+'" y2="'+(pad+s[1][1]*cell)+'" stroke="'+color+'" stroke-width="8" stroke-linecap="round"/>';
+    }
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+      out+='<circle cx="'+(ox+pad+x*cell)+'" cy="'+(pad+y*cell)+'" r="6" fill="#495057"/>';
+    }
+    return out;
+  }
+  let right="";
+  if(rightSegs) right=grid(mirrorX+14,rightSegs,"#e64980");
+  else right='<text x="'+(mirrorX+14+w/2)+'" y="'+(h/2+22)+'" text-anchor="middle" font-size="64" font-weight="900" fill="#e64980">?</text>'
+    + grid(mirrorX+14,[],"#e64980");
+  return '<svg viewBox="0 0 '+totalW+' '+h+'" width="'+width+'" role="img" aria-label="鏡子反射圖形">'
+    +grid(0,segs,"#3d9be9")
+    +'<defs><pattern id="mir'+n+width+'" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#ffe066"/><rect width="5" height="10" fill="#f08c00"/></pattern></defs>'
+    +'<rect x="'+mirrorX+'" y="6" width="14" height="'+(h-12)+'" rx="6" fill="url(#mir'+n+width+')"/>'
+    +right+'</svg>';
+}
+function gridShapeSVG(n,segs,width,color){
+  const cell=46, pad=22;
+  const w=pad*2+cell*(n-1), h=w;
+  let out="";
+  for(const s of segs){
+    out+='<line x1="'+(pad+s[0][0]*cell)+'" y1="'+(pad+s[0][1]*cell)+'" x2="'+(pad+s[1][0]*cell)+'" y2="'+(pad+s[1][1]*cell)+'" stroke="'+(color||"#3d9be9")+'" stroke-width="8" stroke-linecap="round"/>';
+  }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    out+='<circle cx="'+(pad+x*cell)+'" cy="'+(pad+y*cell)+'" r="6" fill="#495057"/>';
+  }
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="'+width+'" role="img" aria-label="線條圖形">'+out+'</svg>';
+}
+function genMirror(diff){
+  const n = diff==="hard"?4:3;
+  const segCount = diff==="easy"?3:diff==="medium"?randInt(4,5):randInt(6,7);
+  let segs=null, mirrored=null, distractors=null;
+  for(let attempt=0;attempt<800 && !segs;attempt++){
+    // random walk with distinct points
+    const pts=[[randInt(0,n-1),randInt(0,n-1)]];
+    const used=new Set([pts[0][0]+","+pts[0][1]]);
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+    let ok=true;
+    for(let i=0;i<segCount;i++){
+      const cur=pts[pts.length-1];
+      const nexts=shuffle(dirs.map(function(d){return [cur[0]+d[0],cur[1]+d[1]];})
+        .filter(function(p){return p[0]>=0&&p[0]<n&&p[1]>=0&&p[1]<n&&!used.has(p[0]+","+p[1]);}));
+      if(!nexts.length){ ok=false; break; }
+      pts.push(nexts[0]); used.add(nexts[0][0]+","+nexts[0][1]);
+    }
+    if(!ok) continue;
+    const xs=pts.map(function(p){return p[0];}), ys=pts.map(function(p){return p[1];});
+    if(Math.max.apply(null,xs)-Math.min.apply(null,xs)<1) continue;
+    if(Math.max.apply(null,ys)-Math.min.apply(null,ys)<1) continue;
+    const cand=[];
+    for(let i=0;i<pts.length-1;i++) cand.push([pts[i],pts[i+1]]);
+    const flipX=function(s){ return s.map(function(p){return [n-1-p[0],p[1]];}); };
+    const flipY=function(s){ return s.map(function(p){return [p[0],n-1-p[1]];}); };
+    const rot180=function(s){ return s.map(function(p){return [n-1-p[0],n-1-p[1]];}); };
+    const mir=cand.map(flipX);
+    const mirKey=shapeSegKey(mir);
+    const pool=[cand, cand.map(flipY), cand.map(rot180)];
+    const ds=[];
+    const seen=new Set([mirKey]);
+    for(const p of shuffle(pool)){
+      const k=shapeSegKey(p);
+      if(seen.has(k)) continue;
+      seen.add(k); ds.push(p);
+      if(ds.length>=2) break;
+    }
+    if(ds.length<2) continue;
+    segs=cand; mirrored=mir; distractors=ds;
+  }
+  return {
+    type:"mirror",
+    prompt:"鏡子裡會看到什麼圖形？",
+    sub:"中間是一面鏡子，左邊的圖形照進鏡子，右邊應該長什麼樣子？",
+    speech:"鏡子裡會看到什麼圖形？中間是一面鏡子，左邊的圖形照進鏡子，右邊應該長什麼樣子？",
+    hint:"照鏡子的時候，左邊會變右邊、右邊會變左邊，上面下面不變喔。",
+    visual:mirrorBoardSVG(n,segs,null,430),
+    reveal:mirrorBoardSVG(n,segs,mirrored,430),
+    options:makeOptions(
+      {key:shapeSegKey(mirrored), html:gridShapeSVG(n,mirrored,132), text:"線條圖形"},
+      distractors.map(function(d){ return {key:shapeSegKey(d), html:gridShapeSVG(n,d,132), text:"線條圖形"}; })
+    ),
+    answerText:"左右互換後的那個圖形",
+    explanation:"照鏡子時，<b>左邊和右邊互換</b>，上面和下面不變。把左邊圖形的每一條線左右翻過來，就是鏡子裡看到的樣子（粉紅色那個）。"
+  };
+}
+
+/* ================= 4c. ladybug connect ================= */
+function ladybugSVG(spots,cx,cy,r){
+  const spotPos={
+    1:[[0,0]],
+    2:[[-0.38,-0.3],[0.38,0.3]],
+    3:[[-0.4,-0.35],[0.4,-0.35],[0,0.42]],
+    4:[[-0.4,-0.38],[0.4,-0.38],[-0.4,0.4],[0.4,0.4]],
+    5:[[-0.42,-0.4],[0.42,-0.4],[0,0],[-0.42,0.42],[0.42,0.42]],
+    6:[[-0.42,-0.45],[0.42,-0.45],[-0.45,0],[0.45,0],[-0.42,0.48],[0.42,0.48]]
+  };
+  let legs="";
+  for(const s of [-1,1]) for(let i=0;i<3;i++){
+    const ly=cy-r*0.4+i*r*0.4;
+    legs+='<path d="M'+(cx+s*r*0.85)+' '+ly+' L'+(cx+s*r*1.25)+' '+(ly-4)+'" stroke="#343a40" stroke-width="3.5" stroke-linecap="round"/>';
+  }
+  let dots="";
+  for(const p of spotPos[spots]){
+    dots+='<circle cx="'+(cx+p[0]*r)+'" cy="'+(cy+p[1]*r)+'" r="'+(r*0.17)+'" fill="#212529"/>';
+  }
+  return legs
+    +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r+'" ry="'+(r*1.08)+'" fill="#ff8787" stroke="#c92a2a" stroke-width="3"/>'
+    +'<path d="M'+cx+' '+(cy-r*1.05)+' L'+cx+' '+(cy+r*1.05)+'" stroke="#c92a2a" stroke-width="3"/>'
+    +'<circle cx="'+cx+'" cy="'+(cy-r*1.12)+'" r="'+(r*0.42)+'" fill="#343a40"/>'
+    +'<path d="M'+(cx-r*0.2)+' '+(cy-r*1.45)+' Q'+(cx-r*0.55)+' '+(cy-r*1.8)+' '+(cx-r*0.75)+' '+(cy-r*1.7)
+    +' M'+(cx+r*0.2)+' '+(cy-r*1.45)+' Q'+(cx+r*0.55)+' '+(cy-r*1.8)+' '+(cx+r*0.75)+' '+(cy-r*1.7)
+    +'" stroke="#343a40" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    +dots;
+}
+function polylineSVG(pts,width,color,closeIt){
+  const all=closeIt?pts.concat([pts[0]]):pts;
+  const points=all.map(function(p){return p[0]+","+p[1];}).join(" ");
+  let dots="";
+  for(const p of pts) dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#343a40"/>';
+  return '<svg viewBox="0 0 320 240" width="'+width+'" role="img" aria-label="連線圖形">'
+    +'<polyline points="'+points+'" fill="rgba(61,155,233,.14)" stroke="'+(color||"#3d9be9")+'" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
+    +dots+'</svg>';
+}
+function genLadybug(diff){
+  const n = diff==="easy"?4:diff==="medium"?5:6;
+  let bugs=null, orderPts=null, distractors=null;
+  for(let attempt=0;attempt<500 && !bugs;attempt++){
+    const angles=[];
+    for(let i=0;i<n;i++) angles.push((i/n)*Math.PI*2 + randInt(-14,14)*Math.PI/180);
+    const positions=angles.map(function(a){
+      const rx=randInt(105,128), ry=randInt(72,88);
+      return [160+Math.cos(a)*rx, 122+Math.sin(a)*ry];
+    });
+    const spotsAt=shuffle(Array.from({length:n},function(_,i){return i+1;}));
+    const bySpot=[];
+    spotsAt.forEach(function(s,i){ bySpot[s-1]=positions[i]; });
+    const segSetOf=function(pts){
+      const keys=[];
+      for(let i=0;i<pts.length;i++){
+        const a=pts[i], b=pts[(i+1)%pts.length];
+        const ka=Math.round(a[0])+","+Math.round(a[1]), kb=Math.round(b[0])+","+Math.round(b[1]);
+        keys.push(ka<kb?ka+"|"+kb:kb+"|"+ka);
+      }
+      return keys.sort().join(";");
+    };
+    const ansKey=segSetOf(bySpot);
+    // distractor 1: swap two in the connecting order
+    const swapOrder=bySpot.slice();
+    const si=randInt(1,n-2);
+    const tmp=swapOrder[si]; swapOrder[si]=swapOrder[si+1]; swapOrder[si+1]=tmp;
+    // distractor 2: mirror image
+    const mirrored=bySpot.map(function(p){ return [320-p[0],p[1]]; });
+    const ds=[swapOrder,mirrored];
+    const seen=new Set([ansKey]);
+    let bad=false;
+    for(const d of ds){
+      const k=segSetOf(d);
+      if(seen.has(k)) bad=true;
+      seen.add(k);
+    }
+    if(bad) continue;
+    bugs=positions.map(function(p,i){ return {pos:p, spots:spotsAt[i]}; });
+    orderPts=bySpot; distractors=ds;
+  }
+  const bugR = n<=4?30:26;
+  function boardSVG(withLines){
+    let out="";
+    if(withLines){
+      const all=orderPts.concat([orderPts[0]]);
+      out+='<polyline points="'+all.map(function(p){return p[0]+","+p[1];}).join(" ")
+        +'" fill="rgba(61,155,233,.14)" stroke="#3d9be9" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    for(const b of bugs) out+=ladybugSVG(b.spots,b.pos[0],b.pos[1],bugR);
+    if(withLines){
+      bugs.forEach(function(b){
+        out+='<circle cx="'+(b.pos[0]+bugR+4)+'" cy="'+(b.pos[1]-bugR)+'" r="13" fill="#1971c2"/>'
+          +'<text x="'+(b.pos[0]+bugR+4)+'" y="'+(b.pos[1]-bugR+6)+'" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">'+b.spots+'</text>';
+      });
+    }
+    return '<svg viewBox="0 0 320 240" width="430" role="img" aria-label="瓢蟲圖">'+out+'</svg>';
+  }
+  const keyOfPts=function(pts){
+    return pts.map(function(p){return Math.round(p[0])+","+Math.round(p[1]);}).join(";");
+  };
+  return {
+    type:"ladybug",
+    prompt:"照斑點數連起來，會變成哪個圖形？",
+    sub:"從 1 個斑點的瓢蟲開始，連到 2 個、3 個……最後連回 1 個。",
+    speech:"照斑點數連起來，會變成哪個圖形？從一個斑點的瓢蟲開始，連到兩個、三個，最後連回一個。",
+    hint:"先找到 1 個斑點的瓢蟲，再找 2 個、3 個，用手指在空中連連看。",
+    visual:boardSVG(false),
+    reveal:boardSVG(true),
+    options:makeOptions(
+      {key:keyOfPts(orderPts), html:polylineSVG(orderPts,150,"#3d9be9",true), text:"連線圖形"},
+      distractors.map(function(d){ return {key:keyOfPts(d), html:polylineSVG(d,150,"#3d9be9",true), text:"連線圖形"}; })
+    ),
+    answerText:"照 1→2→…→"+n+"→1 連起來的圖形",
+    explanation:"先數每隻瓢蟲的斑點，照 <b>1 → 2 → "+(n>=3?"3 → ":"")+"… → "+n+" → 回到 1</b> 的順序連起來，就會得到上面藍色的圖形。"
+  };
+}
+
+
+/* ================= 5a. jersey sequence ================= */
+function jerseyRowSVG(seq, askIdx, blankIdx, reveal){
+  let out="";
+  for(let i=0;i<seq.length;i++){
+    const x=8+i*112;
+    let label="";
+    if(i===askIdx && !reveal) label="?";
+    else if(i===blankIdx && !reveal) label="";
+    else label=String(seq[i]);
+    const fill=(i===askIdx)?"#ff8787":"#4dabf7";
+    out+='<g transform="translate('+x+',6)">'
+      +'<path d="M32 8 L14 16 L2 44 L22 52 L22 108 Q22 114 28 114 L76 114 Q82 114 82 108 L82 52 L102 44 L90 16 L72 8 Q66 20 52 20 Q38 20 32 8 Z" fill="'+fill+'" stroke="#1864ab" stroke-width="3" stroke-linejoin="round"/>'
+      +'<rect x="28" y="38" width="48" height="52" rx="5" fill="#fff"/>'
+      +'<text x="52" y="76" text-anchor="middle" font-size="'+(label.length>1?34:40)+'" font-weight="900" fill="#26324a">'+label+'</text>'
+      +'</g>';
+  }
+  return '<svg viewBox="0 0 568 128" width="540" role="img" aria-label="球衣號碼">'+out+'</svg>';
+}
+function genJersey(diff){
+  let seq, askIdx, blankIdx, step;
+  for(let attempt=0;attempt<500;attempt++){
+    const sign=Math.random()<0.5?1:-1;
+    const mag = diff==="easy"?randInt(1,2):diff==="medium"?randInt(3,5):randInt(3,6);
+    step=sign*mag;
+    const maxV = diff==="hard"?38:30;
+    const start = step>0?randInt(2,Math.max(3,maxV-step*4)):randInt(2-step*4,maxV);
+    seq=[0,1,2,3,4].map(function(i){ return start+step*i; });
+    if(seq.some(function(v){ return v<1||v>40; })) continue;
+    if(diff==="easy"){ askIdx=4; blankIdx=-1; }
+    else if(diff==="medium"){ askIdx=choice([3,4]); blankIdx=(askIdx===3?2:-1); }
+    else { askIdx=choice([2,3]); blankIdx=(askIdx===2?choice([-1,4]):2); }
+    break;
+  }
+  const answer=seq[askIdx];
+  const stepWord=step>0?"每次多 "+step:"每次少 "+(-step);
+  return {
+    type:"jersey",
+    prompt:"問號球衣是幾號？",
+    sub:"球衣號碼照著規律排，仔細看看每次差多少！",
+    speech:"問號球衣是幾號？球衣號碼照著規律排，仔細看看每次差多少。",
+    hint:"看看前兩件球衣差多少，每一件都差一樣的數字。",
+    visual:jerseyRowSVG(seq,askIdx,blankIdx,false),
+    reveal:jerseyRowSVG(seq,askIdx,blankIdx,true),
+    options:numericOptions(answer,[answer+step,answer-step,answer+1,answer-1,answer+2,answer-2]),
+    answerText:answer+" 號",
+    explanation:"號碼"+stepWord+"：<b>"+seq.join(" → ")+"</b>，所以問號球衣是 <b>"+answer+"</b> 號。"
+  };
+}
+
+/* ================= 5b. number pyramid ================= */
+function pyramidValues(rows,top){
+  const vals=[];
+  for(let r=0;r<rows;r++){
+    vals.push([]);
+    for(let k=0;k<=r;k++){
+      if(r===0) vals[r].push(top);
+      else if(k===0) vals[r].push(vals[r-1][0]);
+      else if(k===r) vals[r].push(vals[r-1][r-1]);
+      else vals[r].push(vals[r-1][k-1]+vals[r-1][k]);
+    }
+  }
+  return vals;
+}
+function pyramidSVG(vals,blueSet,hiddenSet,width){
+  const rows=vals.length, R=34;
+  const w=rows*R*1.78+16, h=rows*R*1.52+16;
+  let out="";
+  for(let r=0;r<rows;r++) for(let k=0;k<=r;k++){
+    const cx=w/2+(k-r/2)*R*1.74, cy=14+R+r*R*1.5;
+    const pts=[];
+    for(let i=0;i<6;i++){
+      const a=Math.PI/180*(60*i-90);
+      pts.push((cx+R*0.94*Math.cos(a)).toFixed(1)+","+(cy+R*0.94*Math.sin(a)).toFixed(1));
+    }
+    const key=r+","+k;
+    const isBlue=blueSet.has(key);
+    const fill=isBlue?"#74c0fc":"#ffffff";
+    const stroke=isBlue?"#1971c2":"#868e96";
+    out+='<polygon points="'+pts.join(" ")+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isBlue?4:2.5)+'" stroke-linejoin="round"/>';
+    let label=String(vals[r][k]);
+    if(hiddenSet.has(key)) label=isBlue?"?":"";
+    if(label) out+='<text x="'+cx+'" y="'+(cy+9)+'" text-anchor="middle" font-size="26" font-weight="900" fill="'+(isBlue?"#0b3d66":"#26324a")+'">'+label+'</text>';
+  }
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="'+width+'" role="img" aria-label="數字金字塔">'+out+'</svg>';
+}
+function genPyramid(diff){
+  const rows = diff==="easy"?4:5;
+  const top = diff==="hard"?2:1;
+  const blueCount = diff==="easy"?2:3;
+  const vals=pyramidValues(rows,top);
+  const candidates=[];
+  for(let r=2;r<rows;r++) for(let k=0;k<=r;k++) candidates.push(r+","+k);
+  const blue=shuffle(candidates).slice(0,blueCount);
+  const blueSet=new Set(blue);
+  const blueVals=blue.map(function(key){
+    const parts=key.split(",").map(Number);
+    return vals[parts[0]][parts[1]];
+  }).sort(function(a,b){return b-a;});
+  const sum=blueVals.reduce(function(a,b){return a+b;},0);
+  const hiddenSet=new Set();
+  if(diff==="hard"){
+    blue.forEach(function(key){ hiddenSet.add(key); });
+    // also hide a few non-blue lower cells so they must be worked out
+    const others=shuffle(candidates.filter(function(c){return !blueSet.has(c);})).slice(0,2);
+    others.forEach(function(key){ hiddenSet.add(key); });
+  }
+  return {
+    type:"pyramid",
+    prompt:"藍色磚上的數字加起來是多少？",
+    sub:diff==="hard"
+      ?"每一塊磚的數字，是它上面兩塊相加。先算出藍色磚的數字，再加起來！"
+      :"每一塊磚的數字，是它上面兩塊相加。把藍色磚的數字加起來！",
+    speech:"藍色磚上的數字加起來是多少？每一塊磚的數字，是它上面兩塊相加。",
+    hint:diff==="hard"
+      ?"從最上面開始一層一層算：下面那塊 = 上面兩塊加起來。"
+      :"先找到每一塊藍色磚的數字，再一個一個加起來。",
+    visual:pyramidSVG(vals,blueSet,hiddenSet,380),
+    reveal:pyramidSVG(vals,blueSet,new Set(),380),
+    options:numericOptions(sum,[sum-1,sum+1,sum-2,sum+2,sum-blueVals[blueVals.length-1],sum+blueVals[0]]),
+    answerText:String(sum),
+    explanation:(diff==="hard"?"先一層一層算出缺的數字（下面 = 上面兩塊相加）。":"")
+      +"藍色磚的數字是 <b>"+blueVals.join("、")+"</b>，加起來 "+blueVals.join(" + ")+" = <b>"+sum+"</b>。"
+  };
+}
+
+/* ================= 5c. puzzle equation ================= */
+function puzzlePieceSVG(label,left,right,color,width,rotate){
+  // left/right: 1 = tab sticking out, -1 = notch cut in, 0 = flat
+  const W=92,H=76,mid=H/2,tabR=13;
+  let d="M14 6 L"+(W-14)+" 6 ";
+  // right edge top->bottom
+  if(right===1) d+="L"+(W-14)+" "+(mid-tabR)+" A"+tabR+" "+tabR+" 0 0 1 "+(W-14)+" "+(mid+tabR)+" ";
+  else if(right===-1) d+="L"+(W-14)+" "+(mid-tabR)+" A"+tabR+" "+tabR+" 0 0 0 "+(W-14)+" "+(mid+tabR)+" ";
+  d+="L"+(W-14)+" "+(H-6)+" L14 "+(H-6)+" ";
+  // left edge bottom->top
+  if(left===1) d+="L14 "+(mid+tabR)+" A"+tabR+" "+tabR+" 0 0 1 14 "+(mid-tabR)+" ";
+  else if(left===-1) d+="L14 "+(mid+tabR)+" A"+tabR+" "+tabR+" 0 0 0 14 "+(mid-tabR)+" ";
+  d+="Z";
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+width+'" role="img" aria-label="拼圖片 '+label+'"'
+    +(rotate?' style="transform:rotate('+rotate+'deg)"':"")+'>'
+    +'<path d="'+d+'" fill="'+color+'" stroke="#0b7285" stroke-width="3" stroke-linejoin="round"/>'
+    +'<text x="'+(W/2)+'" y="'+(mid+13)+'" text-anchor="middle" font-size="36" font-weight="900" fill="#083344">'+label+'</text></svg>';
+}
+function genPuzzleEq(diff){
+  let a,b,op,answer;
+  if(diff==="easy"){
+    a=randInt(2,8); b=randInt(1,10-a); op="+"; answer=a+b;
+  }else if(diff==="medium"){
+    if(Math.random()<0.6){ a=randInt(5,10); b=randInt(1,a-1); op="−"; answer=a-b; }
+    else { a=randInt(4,9); b=randInt(3,15-a); op="+"; answer=a+b; }
+  }else{
+    if(Math.random()<0.5){ a=randInt(9,18); b=randInt(2,a-2); op="−"; answer=a-b; }
+    else { a=randInt(6,9); b=randInt(6,9); op="+"; answer=a+b; }
+  }
+  const otherOp=(op==="+")?"−":"+";
+  let extraDigit;
+  do{ extraDigit=randInt(1,9); }while(extraDigit===a||extraDigit===b);
+  const X=choice([1,-1]), Y=choice([1,-1]);
+  const pieces=[
+    {label:String(a), left:0, right:X},
+    {label:op, left:-X, right:Y},
+    {label:String(b), left:-Y, right:0},
+    {label:String(extraDigit), left:Y, right:-X},
+    {label:otherOp, left:X, right:-Y}
+  ];
+  const colors=["#99e9f2","#a5d8ff","#b2f2bb","#ffe8cc","#e5dbff"];
+  const scattered=shuffle(pieces.map(function(p,i){
+    return '<span class="eq-piece">'+puzzlePieceSVG(p.label,p.left,p.right,colors[i],104,randInt(-9,9))+'</span>';
+  })).join("");
+  const slots='<div class="eq-slots"><span class="eq-slot"></span><span class="eq-slot"></span><span class="eq-slot"></span>'
+    +'<span class="eq-sign">=</span><span class="eq-slot ask">?</span></div>';
+  const assembled='<div class="eq-assembled">'
+    +puzzlePieceSVG(String(a),0,X,colors[0],104,0)
+    +puzzlePieceSVG(op,-X,Y,colors[1],104,0)
+    +puzzlePieceSVG(String(b),-Y,0,colors[2],104,0)
+    +'<span class="eq-sign">= '+answer+'</span></div>';
+  return {
+    type:"puzzleEq",
+    prompt:"拼圖片拼成算式，答案是多少？",
+    sub:"5 片裡只有 3 片的邊緣凹凸合得起來，拼成一個算式喔！",
+    speech:"拼圖片拼成算式，答案是多少？五片裡只有三片的邊緣凹凸合得起來。",
+    hint:"看拼圖片的邊邊：凸出來的要配凹進去的，合得起來才能放在一起。",
+    visual:'<div class="eq-pieces">'+scattered+'</div>'+slots,
+    reveal:assembled,
+    options:numericOptions(answer,[answer-1,answer+1,answer-2,answer+2,
+      op==="+"?Math.abs(a-b):a+b]),
+    answerText:String(answer),
+    explanation:"邊緣合得起來的只有這三片：<b>"+a+" "+op+" "+b+" = "+answer+"</b>。另外兩片的凹凸對不上，拼不進去。"
+  };
+}
+
+
+/* ================= 6a. count the decorations ================= */
+const DECOR_SCENES=[
+  {name:"聖誕樹", bg:"🎄", bgColor:"linear-gradient(180deg,#d3f9d8,#8ce99a)",
+   items:[{e:"🔔",name:"鈴鐺"},{e:"⭐",name:"星星"},{e:"🎀",name:"蝴蝶結"},{e:"🔵",name:"藍彩球"},{e:"🟠",name:"橘彩球"}]},
+  {name:"花園", bg:"🌳", bgColor:"linear-gradient(180deg,#fff3bf,#c0f2c8)",
+   items:[{e:"🌸",name:"粉紅花"},{e:"🌻",name:"向日葵"},{e:"🌷",name:"鬱金香"},{e:"🐝",name:"蜜蜂"},{e:"🦋",name:"蝴蝶"}]},
+  {name:"水族箱", bg:"🌊", bgColor:"linear-gradient(180deg,#a5d8ff,#74c0fc)",
+   items:[{e:"🐠",name:"熱帶魚"},{e:"🐟",name:"小魚"},{e:"🐙",name:"章魚"},{e:"🦀",name:"螃蟹"},{e:"🐚",name:"貝殼"}]},
+  {name:"果樹", bg:"🌳", bgColor:"linear-gradient(180deg,#e6fcf5,#b2f2bb)",
+   items:[{e:"🍎",name:"蘋果"},{e:"🍐",name:"水梨"},{e:"🍊",name:"橘子"},{e:"🍋",name:"檸檬"},{e:"🍇",name:"葡萄"}]}
+];
+function genDecor(diff){
+  const scene=choice(DECOR_SCENES);
+  const askCount = diff==="easy"?2:diff==="medium"?3:4;
+  const itemTypes=shuffle(scene.items);
+  const given=itemTypes[0];
+  const asked=itemTypes.slice(1,1+askCount);
+  const rest=itemTypes.slice(1+askCount);
+  const counts={};
+  // asked counts: keep the sum in range for the difficulty
+  let askedCounts=null;
+  for(let attempt=0;attempt<500 && !askedCounts;attempt++){
+    const cs=asked.map(function(){ return randInt(2, diff==="easy"?5:6); });
+    const s=cs.reduce(function(x,y){return x+y;},0);
+    if(diff==="easy" && s>10) continue;
+    if(diff==="medium" && (s<7||s>15)) continue;
+    if(diff==="hard" && (s<14||s>22)) continue;
+    askedCounts=cs;
+  }
+  asked.forEach(function(it,i){ counts[it.name]=askedCounts[i]; });
+  counts[given.name]=randInt(3,6);
+  rest.forEach(function(it){ counts[it.name]=randInt(2,5); });
+  const sum=askedCounts.reduce(function(x,y){return x+y;},0);
+  // scatter positions on a jittered grid
+  const allItems=[];
+  for(const it of scene.items) for(let i=0;i<counts[it.name];i++) allItems.push(it);
+  const cols=6, rows=Math.ceil((allItems.length+2)/cols);
+  const cells=shuffle(Array.from({length:cols*rows},function(_,i){return i;})
+    .filter(function(i){ return i!==cols-1 && i!==cols-2; }));
+  const placed=allItems.map(function(it,i){
+    const cell=cells[i];
+    const cx=(cell%cols+0.5)/cols*100, cy=(Math.floor(cell/cols)+0.5)/rows*100;
+    return {item:it, x:cx+randInt(-3,3), y:cy+randInt(-4,4)};
+  });
+  function boardHTML(highlight){
+    const askedNames=new Set(asked.map(function(it){return it.name;}));
+    let out='<div class="decor-scene" style="background:'+scene.bgColor+'">'
+      +'<span class="decor-bg" aria-hidden="true">'+scene.bg+'</span>'
+      +'<span class="decor-given">'+given.e+' ＝ '+counts[given.name]+'</span>';
+    for(const p of placed){
+      const hl=highlight && askedNames.has(p.item.name);
+      const dim=highlight && !askedNames.has(p.item.name);
+      out+='<span class="decor-item'+(hl?" hl":"")+(dim?" dim":"")+'" style="left:'+p.x+'%;top:'+p.y+'%">'+p.item.e+'</span>';
+    }
+    return out+'</div>';
+  }
+  const askText=asked.map(function(it){return it.e;}).join(" ＋ ");
+  const askNames=asked.map(function(it){return it.name;}).join("、");
+  return {
+    type:"decor",
+    prompt:askText+" 一共有幾個？",
+    sub:"在"+scene.name+"上找一找，先數每一種有幾個，再加起來。右上角是範例喔！",
+    speech:"在"+scene.name+"上，"+askNames+"一共有幾個？先數每一種有幾個，再加起來。",
+    hint:"一種一種慢慢數，用手指點著數，數完一種再數下一種。",
+    visual:boardHTML(false),
+    reveal:boardHTML(true),
+    options:numericOptions(sum,[sum-1,sum+1,sum-2,sum+2,sum+counts[given.name]]),
+    answerText:sum+" 個",
+    explanation:asked.map(function(it){ return it.e+" "+it.name+"有 <b>"+counts[it.name]+"</b> 個"; }).join("，")
+      +"。加起來 "+askedCounts.join(" + ")+" = <b>"+sum+"</b> 個。"
+  };
+}
+
+/* ================= 6b. fruit circle ================= */
+const FRUITS=[
+  {e:"🍎",name:"蘋果"},{e:"🍉",name:"西瓜"},{e:"🍓",name:"草莓"},
+  {e:"🍇",name:"葡萄"},{e:"🍊",name:"橘子"},{e:"🍐",name:"水梨"}
+];
+function genFruit(diff){
+  const cycleLen = diff==="easy"?3:4;
+  const total = diff==="easy"?9:12;
+  const blankCount = diff==="easy"?1:diff==="medium"?2:4;
+  const cycle=shuffle(FRUITS).slice(0,cycleLen);
+  const seq=Array.from({length:total},function(_,i){ return cycle[i%cycleLen]; });
+  let askIdx, blanks;
+  for(let attempt=0;attempt<500;attempt++){
+    askIdx=randInt(0,total-1);
+    const others=shuffle(Array.from({length:total},function(_,i){return i;})
+      .filter(function(i){return i!==askIdx;}));
+    blanks=new Set(others.slice(0,blankCount));
+    // every fruit in the cycle must still be visible at least twice
+    const visible={};
+    seq.forEach(function(f,i){
+      if(i!==askIdx && !blanks.has(i)) visible[f.name]=(visible[f.name]||0)+1;
+    });
+    if(cycle.every(function(f){ return (visible[f.name]||0)>=2; })) break;
+  }
+  const answer=seq[askIdx];
+  function boardHTML(reveal){
+    let out='<div class="fruit-circle"><span class="fruit-center" aria-hidden="true">🧺</span>';
+    for(let i=0;i<total;i++){
+      const a=(i/total)*Math.PI*2-Math.PI/2;
+      const x=50+Math.cos(a)*41, y=50+Math.sin(a)*41;
+      let inner, cls="fruit-pos";
+      if(i===askIdx && !reveal){ inner="⭐"; cls+=" badge"; }
+      else if(blanks.has(i) && !reveal){ inner=""; cls+=" empty"; }
+      else{
+        inner=seq[i].e;
+        if(i===askIdx) cls+=" found";
+        if(blanks.has(i)) cls+=" faint";
+      }
+      out+='<span class="'+cls+'" style="left:'+x+'%;top:'+y+'%">'+inner+'</span>';
+    }
+    return out+'</div>';
+  }
+  const distractors=shuffle(cycle.filter(function(f){return f.name!==answer.name;})).slice(0,2);
+  return {
+    type:"fruit",
+    prompt:"星星徽章底下是哪種水果？",
+    sub:"水果圍成一圈，照著規律一直重複，徽章蓋住的是哪一個？",
+    speech:"星星徽章底下是哪種水果？水果圍成一圈，照著規律一直重複。",
+    hint:"從最上面的水果開始，照著圈圈一個一個唸，唸到徽章那裡。",
+    visual:boardHTML(false),
+    reveal:boardHTML(true),
+    options:makeOptions(
+      {key:answer.name, html:'<span class="fruit-opt">'+answer.e+'</span><span class="opt-name">'+answer.name+'</span>', text:answer.name},
+      distractors.map(function(f){
+        return {key:f.name, html:'<span class="fruit-opt">'+f.e+'</span><span class="opt-name">'+f.name+'</span>', text:f.name};
+      })
+    ),
+    answerText:answer.e+" "+answer.name,
+    explanation:"規律是 <b>"+cycle.map(function(f){return f.e+f.name;}).join(" → ")+"</b>，一直重複。照著唸到徽章那裡，底下是 <b>"+answer.e+" "+answer.name+"</b>！"
+  };
+}
+
+/* ================= 6c. water pipes ================= */
+function cupSVG(drops,width){
+  let dropShapes="";
+  const positions=[[30,34],[50,34],[70,34],[40,54],[60,54],[30,72],[50,72],[70,72]];
+  for(let i=0;i<Math.min(drops,positions.length);i++){
+    const p=positions[i];
+    dropShapes+='<path d="M'+p[0]+' '+(p[1]-9)+' Q'+(p[0]+7)+' '+(p[1]+3)+' '+p[0]+' '+(p[1]+8)
+      +' Q'+(p[0]-7)+' '+(p[1]+3)+' '+p[0]+' '+(p[1]-9)+' Z" fill="#339af0"/>';
+  }
+  return '<svg viewBox="0 0 100 96" width="'+width+'" role="img" aria-label="杯子裡有 '+drops+' 滴水">'
+    +'<path d="M14 8 L86 8 L78 88 Q77 92 72 92 L28 92 Q23 92 22 88 Z" fill="#fff3bf" stroke="#e8a100" stroke-width="4" stroke-linejoin="round"/>'
+    +dropShapes+'</svg>';
+}
+function genWater(diff){
+  // lattice: node (level, k); water splits half to k-1 and k+1, merges add up
+  let sources, levels;
+  if(diff==="easy"){ sources=[{k:0,drops:4}]; levels=2; }
+  else if(diff==="medium"){ sources=[{k:0,drops:8}]; levels=3; }
+  else { sources=[{k:-1,drops:4},{k:1,drops:4}]; levels=2; }
+  const amounts={}; // "level,k" -> drops
+  sources.forEach(function(s){ amounts["0,"+s.k]=(amounts["0,"+s.k]||0)+s.drops; });
+  for(let l=0;l<levels;l++){
+    for(const key of Object.keys(amounts)){
+      const parts=key.split(",").map(Number);
+      if(parts[0]!==l) continue;
+      const half=amounts[key]/2;
+      amounts[(l+1)+","+(parts[1]-1)]=(amounts[(l+1)+","+(parts[1]-1)]||0)+half;
+      amounts[(l+1)+","+(parts[1]+1)]=(amounts[(l+1)+","+(parts[1]+1)]||0)+half;
+    }
+  }
+  const outlets=Object.keys(amounts)
+    .map(function(key){ return key.split(",").map(Number); })
+    .filter(function(p){ return p[0]===levels; })
+    .map(function(p){ return {k:p[1], drops:amounts[p[0]+","+p[1]]}; })
+    .sort(function(a,b){return a.k-b.k;});
+  // cup under an outlet that is not the trivial edge on harder levels
+  const cupChoices = diff==="easy"?outlets:outlets.filter(function(o){return o.drops>1;});
+  const cup=choice(cupChoices.length?cupChoices:outlets);
+  const answer=cup.drops;
+  const dx=58, dy=52, topY=64;
+  const allK=Object.keys(amounts).map(function(key){return Number(key.split(",")[1]);});
+  const minK=Math.min.apply(null,allK), maxK=Math.max.apply(null,allK);
+  const W=(maxK-minK)*dx+150, H=topY+levels*dy+96;
+  const X=function(k){ return 75+(k-minK)*dx; };
+  const Y=function(l){ return topY+l*dy; };
+  function boardSVG(reveal){
+    let out="";
+    // jugs
+    for(const s of sources){
+      out+='<text x="'+(X(s.k)-34)+'" y="42" font-size="40">🫗</text>'
+        +'<text x="'+(X(s.k)+16)+'" y="40" font-size="21" font-weight="900" fill="#1971c2">'+s.drops+' 滴</text>'
+        +'<path d="M'+X(s.k)+' 48 L'+X(s.k)+' '+Y(0)+'" stroke="#74c0fc" stroke-width="7" stroke-linecap="round"/>';
+    }
+    // pipes
+    for(const key of Object.keys(amounts)){
+      const p=key.split(",").map(Number);
+      if(p[0]>=levels) continue;
+      for(const dk of [-1,1]){
+        out+='<path d="M'+X(p[1])+' '+Y(p[0])+' L'+X(p[1]+dk)+' '+Y(p[0]+1)+'" stroke="#74c0fc" stroke-width="7" stroke-linecap="round" fill="none"/>';
+      }
+    }
+    // fork nodes
+    for(const key of Object.keys(amounts)){
+      const p=key.split(",").map(Number);
+      if(p[0]>=levels) continue;
+      out+='<circle cx="'+X(p[1])+'" cy="'+Y(p[0])+'" r="9" fill="#e7f5ff" stroke="#339af0" stroke-width="3.5"/>';
+      if(reveal) out+='<text x="'+(X(p[1])+15)+'" y="'+(Y(p[0])+6)+'" font-size="19" font-weight="900" fill="#1971c2">'+amounts[key]+'</text>';
+    }
+    // outlets
+    for(const o of outlets){
+      const x=X(o.k), y=Y(levels);
+      out+='<path d="M'+x+' '+(y-6)+' q7 11 0 17 q-7 -6 0 -17" fill="#339af0"/>';
+      if(o.k===cup.k){
+        out+='<g transform="translate('+(x-30)+','+(y+16)+') scale(0.6)">'
+          +'<path d="M14 8 L86 8 L78 88 Q77 92 72 92 L28 92 Q23 92 22 88 Z" fill="#fff3bf" stroke="#e8a100" stroke-width="5" stroke-linejoin="round"/>'
+          +'<text x="50" y="62" text-anchor="middle" font-size="44" font-weight="900" fill="#e8a100">?</text></g>';
+      }else if(reveal){
+        out+='<text x="'+x+'" y="'+(y+40)+'" text-anchor="middle" font-size="19" font-weight="900" fill="#1971c2">'+o.drops+' 滴</text>';
+      }
+    }
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="440" role="img" aria-label="水管分水圖">'+out+'</svg>';
+  }
+  const totalDrops=sources.reduce(function(s,x){return s+x.drops;},0);
+  const levelText=[];
+  for(let l=1;l<=levels;l++){
+    const vals=Object.keys(amounts).map(function(key){return key.split(",").map(Number);})
+      .filter(function(p){return p[0]===l;})
+      .sort(function(a,b){return a[1]-b[1];})
+      .map(function(p){return amounts[p[0]+","+p[1]];});
+    levelText.push("第 "+l+" 層每個出口是 "+vals.join("、")+" 滴");
+  }
+  return {
+    type:"water",
+    prompt:"杯子會接到幾滴水？",
+    sub:"水壺有 "+totalDrops+" 滴水，每個分叉都平均分成兩邊，合在一起就相加喔！",
+    speech:"杯子會接到幾滴水？水壺有"+totalDrops+"滴水，每個分叉都平均分成兩邊，合在一起就相加。",
+    hint:"在每個分叉的地方想一想：一半往左、一半往右，各是幾滴？",
+    visual:boardSVG(false),
+    reveal:boardSVG(true),
+    options:makeOptions(
+      {key:"d"+answer, html:cupSVG(answer,86), text:answer+" 滴"},
+      [answer+1,answer-1,answer+2].filter(function(v){return v>0&&v!==answer;}).slice(0,2)
+        .map(function(v){ return {key:"d"+v, html:cupSVG(v,86), text:v+" 滴"}; })
+    ),
+    answerText:answer+" 滴",
+    explanation:"每個分叉平均分兩邊："+levelText.join("；")+"。杯子在的那個出口，合起來是 <b>"+answer+"</b> 滴。"
+  };
+}
+
+
+/* ================= 2c. transparent sheet overlay ================= */
+const OVERLAY_ITEMS=[
+  {e:"🧰",name:"寶箱"},{e:"💣",name:"炸彈"},{e:"🐲",name:"小龍"},
+  {e:"💎",name:"寶石"},{e:"⭐",name:"星星"},{e:"🍄",name:"蘑菇"}
+];
+function overlayGridHTML(size,cellMap,opts){
+  // cellMap: "x,y" -> emoji ; opts: {rect, pink, faintOutside}
+  opts=opts||{};
+  let cells="";
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+    const key=x+","+y;
+    let cls="ov-cell";
+    if(opts.pink && x>=opts.pink[0]&&x<opts.pink[0]+2&&y>=opts.pink[1]&&y<opts.pink[1]+2) cls+=" pink";
+    if(opts.rect && !(x>=opts.rect[0]&&x<opts.rect[0]+opts.rect[2]&&y>=opts.rect[1]&&y<opts.rect[1]+opts.rect[3])) cls+=" outside";
+    cells+='<span class="'+cls+'">'+(cellMap[key]||"")+'</span>';
+  }
+  let rectHTML="";
+  if(opts.rect){
+    const cellPct=100/size;
+    rectHTML='<span class="ov-rect" style="left:'+(opts.rect[0]*cellPct)+'%;top:'+(opts.rect[1]*cellPct)
+      +'%;width:'+(opts.rect[2]*cellPct)+'%;height:'+(opts.rect[3]*cellPct)+'%"></span>';
+  }
+  return '<span class="ov-board" style="grid-template-columns:repeat('+size+',1fr)">'+cells+rectHTML+'</span>';
+}
+function genOverlay(diff){
+  const size = diff==="easy"?3:4;
+  const sheetCount = diff==="hard"?3:2;
+  let sheets=null, finalMap=null, pink=null, targetCells=null;
+  for(let attempt=0;attempt<600 && !sheets;attempt++){
+    // sheet rectangles
+    const rects=[];
+    for(let i=0;i<sheetCount;i++){
+      const w=randInt(2,size), h=randInt(2,size);
+      rects.push([randInt(0,size-w),randInt(0,size-h),w,h]);
+    }
+    const px=randInt(0,size-2), py=randInt(0,size-2);
+    // every pink cell must be covered by at least one sheet
+    const covered=function(x,y){
+      return rects.some(function(r){ return x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3]; });
+    };
+    let pinkCovered=true;
+    for(let dy=0;dy<2;dy++) for(let dx=0;dx<2;dx++) if(!covered(px+dx,py+dy)) pinkCovered=false;
+    if(!pinkCovered) continue;
+    // place items: pink area gets 2-3 items, elsewhere a few more
+    const itemPool=shuffle(OVERLAY_ITEMS);
+    let itemIdx=0;
+    const sheetMaps=rects.map(function(){ return {}; });
+    const final={};
+    const place=function(x,y){
+      const covering=[];
+      rects.forEach(function(r,i){
+        if(x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3]) covering.push(i);
+      });
+      if(!covering.length) return false;
+      const si=choice(covering);
+      const it=itemPool[itemIdx%itemPool.length]; itemIdx++;
+      sheetMaps[si][x+","+y]=it.e;
+      final[x+","+y]=it.e;
+      return true;
+    };
+    const pinkCellsList=[[px,py],[px+1,py],[px,py+1],[px+1,py+1]];
+    const pinkItemCount=diff==="easy"?2:randInt(2,3);
+    const pinkChosen=shuffle(pinkCellsList).slice(0,pinkItemCount);
+    let ok=true;
+    for(const c of pinkChosen) if(!place(c[0],c[1])) ok=false;
+    if(!ok) continue;
+    const otherCells=[];
+    for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+      if(x>=px&&x<px+2&&y>=py&&y<py+2) continue;
+      if(covered(x,y)) otherCells.push([x,y]);
+    }
+    const otherCount=diff==="easy"?randInt(2,3):randInt(3,5);
+    for(const c of shuffle(otherCells).slice(0,otherCount)) place(c[0],c[1]);
+    // each sheet must carry at least 2 items, and no sheet alone shows the whole pink answer
+    if(sheetMaps.some(function(m){ return Object.keys(m).length<2; })) continue;
+    const pinkKeys=pinkCellsList.map(function(c){return c[0]+","+c[1];});
+    if(sheetMaps.some(function(m){
+      return pinkChosen.every(function(c){ return m[c[0]+","+c[1]]; });
+    }) && sheetCount>1 && diff!=="easy") continue;
+    sheets=rects.map(function(r,i){ return {rect:r, map:sheetMaps[i]}; });
+    finalMap=final; pink=[px,py];
+    targetCells=pinkCellsList.map(function(c){ return final[c[0]+","+c[1]]||""; });
+  }
+  const sheetColors=["#1971c2","#e8590c","#2f9e44"];
+  function sheetsHTML(){
+    return '<div class="ov-row">'
+      + sheets.map(function(s,i){
+          return '<span class="ov-sheet"><span class="ov-label" style="color:'+sheetColors[i]+'">透明片 '+(i+1)+'</span>'
+            + overlayGridHTML(size,s.map,{rect:s.rect})+'</span>';
+        }).join('<span class="ov-plus">＋</span>')
+      + '<span class="ov-plus">➜</span>'
+      + '<span class="ov-sheet"><span class="ov-label" style="color:#d6336c">疊起來</span>'
+      + overlayGridHTML(size,{}, {pink:pink})+'</span>'
+      + '</div>';
+  }
+  function optionHTML(cells){
+    let inner="";
+    for(let i=0;i<4;i++) inner+='<span class="ov-cell pink big">'+cells[i]+'</span>';
+    return '<span class="ov-board small" style="grid-template-columns:repeat(2,1fr)">'+inner+'</span>';
+  }
+  const keyOf=function(cells){ return cells.map(function(c){return c||"·";}).join("|"); };
+  const distractors=[];
+  const seen=new Set([keyOf(targetCells)]);
+  let guard=0;
+  while(distractors.length<2 && guard++<100){
+    const cand=targetCells.slice();
+    const mode=randInt(0,2);
+    if(mode===0){
+      // change one cell to a different item
+      const i=randInt(0,3);
+      cand[i]=choice(OVERLAY_ITEMS).e;
+    }else if(mode===1){
+      // swap two cells
+      const i=randInt(0,3), j=randInt(0,3);
+      const t=cand[i]; cand[i]=cand[j]; cand[j]=t;
+    }else{
+      // erase or add one cell
+      const i=randInt(0,3);
+      cand[i]=cand[i]?"":choice(OVERLAY_ITEMS).e;
+    }
+    const k=keyOf(cand);
+    if(seen.has(k)) continue;
+    seen.add(k); distractors.push(cand);
+  }
+  const targetDesc=targetCells.filter(Boolean).join(" ");
+  return {
+    type:"overlay",
+    prompt:"透明片疊起來，粉紅色框框裡是什麼？",
+    sub:"把透明片照著位置疊起來（不轉方向），圖案會合在一起喔！",
+    speech:"透明片疊起來，粉紅色框框裡是什麼？把透明片照著位置疊起來，圖案會合在一起。",
+    hint:"一格一格看粉紅框框：每一格的圖案在哪一片透明片上？",
+    visual:sheetsHTML(),
+    reveal:'<div class="ov-row"><span class="ov-sheet"><span class="ov-label" style="color:#d6336c">疊好的樣子</span>'
+      +overlayGridHTML(size,finalMap,{pink:pink})+'</span></div>',
+    options:makeOptions(
+      {key:keyOf(targetCells), html:optionHTML(targetCells), text:"粉紅框框裡的圖案"},
+      distractors.map(function(d){ return {key:keyOf(d), html:optionHTML(d), text:"粉紅框框裡的圖案"}; })
+    ),
+    answerText:"粉紅框框裡有 "+targetDesc,
+    explanation:"把透明片照位置疊起來，粉紅框框的四格分別是：<b>"
+      +targetCells.map(function(c){return c||"（空的）";}).join("、")
+      +"</b>。一格一格對照，就不會漏掉藏在不同片上的圖案。"
+  };
+}
+
+/* ================= 2d. cube view (front / top) ================= */
+function cabinetCubeSVG(shape,color,width){
+  const S=44, D=17;
+  const sorted=shape.slice().sort(function(a,b){
+    return b[1]-a[1] || a[2]-b[2] || a[0]-b[0];
+  });
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  const parts=[];
+  for(const v of sorted){
+    const x=v[0]*S+v[1]*D, y=-(v[2]+1)*S-v[1]*D;
+    const front=[[x,y],[x+S,y],[x+S,y+S],[x,y+S]];
+    const top=[[x,y],[x+D,y-D],[x+S+D,y-D],[x+S,y]];
+    const side=[[x+S,y],[x+S+D,y-D],[x+S+D,y+S-D],[x+S,y+S]];
+    for(const poly of [front,top,side]) for(const pt of poly){
+      minX=Math.min(minX,pt[0]); maxX=Math.max(maxX,pt[0]);
+      minY=Math.min(minY,pt[1]); maxY=Math.max(maxY,pt[1]);
+    }
+    const fmt=function(poly){ return poly.map(function(pt){return pt[0]+","+pt[1];}).join(" "); };
+    parts.push(
+      '<polygon points="'+fmt(top)+'" fill="'+color.top+'" stroke="rgba(0,0,0,.25)" stroke-width="2.5" stroke-linejoin="round"/>'
+      +'<polygon points="'+fmt(side)+'" fill="'+color.right+'" stroke="rgba(0,0,0,.25)" stroke-width="2.5" stroke-linejoin="round"/>'
+      +'<polygon points="'+fmt(front)+'" fill="'+color.left+'" stroke="rgba(0,0,0,.25)" stroke-width="2.5" stroke-linejoin="round"/>'
+    );
+  }
+  const pad=8;
+  return '<svg viewBox="'+(minX-pad)+' '+(minY-pad)+' '+(maxX-minX+pad*2)+' '+(maxY-minY+pad*2)
+    +'" width="'+width+'" role="img" aria-label="積木堆">'+parts.join("")+'</svg>';
+}
+function projectionGrid(shape,view){
+  // returns {cols, rows, cells:Set "c,r" with r=0 at top}
+  const cells=new Set();
+  let cols,rows;
+  if(view==="front"){
+    const maxX=Math.max.apply(null,shape.map(function(v){return v[0];}));
+    const minX=Math.min.apply(null,shape.map(function(v){return v[0];}));
+    const maxZ=Math.max.apply(null,shape.map(function(v){return v[2];}));
+    cols=maxX-minX+1; rows=maxZ+1;
+    for(const v of shape) cells.add((v[0]-minX)+","+(maxZ-v[2]));
+  }else{
+    const maxX=Math.max.apply(null,shape.map(function(v){return v[0];}));
+    const minX=Math.min.apply(null,shape.map(function(v){return v[0];}));
+    const maxY=Math.max.apply(null,shape.map(function(v){return v[1];}));
+    const minY=Math.min.apply(null,shape.map(function(v){return v[1];}));
+    cols=maxX-minX+1; rows=maxY-minY+1;
+    for(const v of shape) cells.add((v[0]-minX)+","+(maxY-v[1]));
+  }
+  return {cols:cols,rows:rows,cells:cells};
+}
+function projGridSVG(proj,width,color){
+  const cell=40;
+  let out="";
+  for(let r=0;r<proj.rows;r++) for(let c=0;c<proj.cols;c++){
+    if(proj.cells.has(c+","+r)){
+      out+='<rect x="'+(c*cell+2)+'" y="'+(r*cell+2)+'" width="'+(cell-4)+'" height="'+(cell-4)
+        +'" rx="7" fill="'+(color||"#f08c00")+'" stroke="#b35c00" stroke-width="3"/>';
+    }
+  }
+  return '<svg viewBox="0 0 '+(proj.cols*cell)+' '+(proj.rows*cell)+'" width="'+width
+    +'" role="img" aria-label="看到的形狀">'+out+'</svg>';
+}
+function genCubeView(diff){
+  const n = diff==="easy"?randInt(4,5):diff==="medium"?randInt(5,6):randInt(6,7);
+  const view = diff==="easy"?"front":choice(["front","top"]);
+  const color=choice(CUBE_COLORS);
+  let shape=null, proj=null, distractors=null;
+  for(let attempt=0;attempt<400 && !shape;attempt++){
+    const cand=genCubeShape(n);
+    if(diff==="hard"){
+      // need at least one hidden cube (a column with depth > 1 or stacked behind)
+      const cols={};
+      cand.forEach(function(v){ const k=v[0]+","+v[2]; cols[k]=(cols[k]||0)+1; });
+      if(!Object.keys(cols).some(function(k){return cols[k]>1;})) continue;
+    }
+    const p=projectionGrid(cand,view);
+    if(p.cols<2||p.rows<2) continue;
+    if(p.cells.size>=p.cols*p.rows) continue; // full rectangle is too trivial / ambiguous
+    const keyOf=function(pr){ return pr.cols+"x"+pr.rows+":"+Array.from(pr.cells).sort().join(";"); };
+    const ds=[];
+    const seen=new Set([keyOf(p)]);
+    // distractor candidates: side view, one cell added, one cell removed
+    const sideProj=projectionGrid(cand.map(function(v){return [v[1],v[0],v[2]];}),"front");
+    const candidates=[sideProj];
+    for(let r=0;r<p.rows;r++) for(let c=0;c<p.cols;c++){
+      const key=c+","+r;
+      const flipped=new Set(p.cells);
+      if(flipped.has(key)) flipped.delete(key); else flipped.add(key);
+      if(flipped.size>=2) candidates.push({cols:p.cols,rows:p.rows,cells:flipped});
+    }
+    for(const cand2 of shuffle(candidates)){
+      const k=keyOf(cand2);
+      if(seen.has(k)) continue;
+      seen.add(k); ds.push(cand2);
+      if(ds.length>=2) break;
+    }
+    if(ds.length<2) continue;
+    shape=cand; proj=p; distractors=ds;
+  }
+  const viewName=view==="front"?"正面":"上面";
+  const keyOf=function(pr){ return pr.cols+"x"+pr.rows+":"+Array.from(pr.cells).sort().join(";"); };
+  let explain;
+  if(view==="front"){
+    const heights=[];
+    for(let c=0;c<proj.cols;c++){
+      let h=0;
+      for(let r=0;r<proj.rows;r++) if(proj.cells.has(c+","+r)) h++;
+      heights.push(h);
+    }
+    explain="從正面看，每一排最高的積木決定高度：從左到右是 <b>"+heights.join("、")+" 層</b>。躲在後面的積木被擋住，不會讓形狀變大。";
+  }else{
+    explain="從上面看，每一格只要下面有積木就會看到一格。這組積木從上面一共看到 <b>"+proj.cells.size+" 格</b>，疊高的積木只算一格。";
+  }
+  return {
+    type:"cubeView",
+    prompt:"從"+viewName+"看，會看到什麼形狀？",
+    sub:view==="front"
+      ?"站在積木前面看，後面的積木會被前面的擋住喔！"
+      :"從天上往下看，疊起來的積木只會看到最上面那顆喔！",
+    speech:"從"+viewName+"看，會看到什麼形狀？",
+    hint:view==="front"
+      ?"一排一排看：每一排最高疊到幾層？"
+      :"想一想：哪些位置有積木？有積木的地方，從上面就有一格。",
+    visual:cabinetCubeSVG(shape,color,300),
+    reveal:projGridSVG(proj,190,"#51cf66"),
+    options:makeOptions(
+      {key:keyOf(proj), html:projGridSVG(proj,128), text:"看到的形狀"},
+      distractors.map(function(d){ return {key:keyOf(d), html:projGridSVG(d,128), text:"看到的形狀"}; })
+    ),
+    answerText:"從"+viewName+"看到的那個形狀",
+    explanation:explain
+  };
+}
+
+/* ================= question factory ================= */
+function genQuestion(type, diff){
+  let q;
+  if(type==="egg") q=genEgg(diff);
+  else if(type==="cube") q=genCube(diff);
+  else if(type==="puzzle") q=genPuzzle(diff);
+  else if(type==="pattern") q=genPattern(diff);
+  else if(type==="symbol") q=genSymbol(diff);
+  else if(type==="robot") q=genRobot(diff);
+  else if(type==="mirror") q=genMirror(diff);
+  else if(type==="ladybug") q=genLadybug(diff);
+  else if(type==="jersey") q=genJersey(diff);
+  else if(type==="pyramid") q=genPyramid(diff);
+  else if(type==="puzzleEq") q=genPuzzleEq(diff);
+  else if(type==="decor") q=genDecor(diff);
+  else if(type==="fruit") q=genFruit(diff);
+  else if(type==="water") q=genWater(diff);
+  else if(type==="overlay") q=genOverlay(diff);
+  else q=genCubeView(diff);
+  q.diff=diff;
+  return q;
+}
+function typesForWorld(worldId, count){
+  let seq;
+  if(worldId==="egg") seq=Array(count).fill("egg");
+  else if(worldId==="block") seq=["cube","puzzle","overlay","cubeView",choice(["cube","puzzle","overlay","cubeView"])];
+  else if(worldId==="pattern") seq=["pattern","symbol","pattern","symbol",choice(["pattern","symbol"])];
+  else if(worldId==="detective") seq=["robot","mirror","ladybug",choice(["robot","mirror","ladybug"]),choice(["robot","mirror","ladybug"])];
+  else if(worldId==="number") seq=["jersey","pyramid","puzzleEq",choice(["jersey","pyramid","puzzleEq"]),choice(["jersey","pyramid","puzzleEq"])];
+  else seq=["decor","fruit","water",choice(["decor","fruit","water"]),choice(["decor","fruit","water"])];
+  return shuffle(seq.slice(0,count));
+}
+/* ================= sound & speech ================= */
+let audioCtx=null;
+function beep(freq, start, dur){
+  if(!state.soundOn) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    const t=audioCtx.currentTime+start;
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type="sine"; osc.frequency.value=freq;
+    gain.gain.setValueAtTime(0.0001,t);
+    gain.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t+dur+0.05);
+  }catch(e){ /* sound is optional */ }
+}
+function playSound(kind){
+  if(kind==="correct"){ beep(659,0,.16); beep(880,.12,.16); beep(1175,.24,.24); }
+  else if(kind==="wrong"){ beep(262,0,.18); beep(196,.16,.24); }
+  else if(kind==="pass"){ [523,659,784,1047,1319].forEach(function(f,i){ beep(f,i*.13,.26); }); }
+  else if(kind==="click"){ beep(587,0,.09); }
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){ toast("這個瀏覽器不能唸題目，請大人幫忙唸喔！"); return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="zh-TW"; u.rate=0.92; u.pitch=1.05;
+    const voices=window.speechSynthesis.getVoices();
+    const zh=voices.find(function(v){ return /^zh[-_]TW/i.test(v.lang); })
+          || voices.find(function(v){ return /^zh/i.test(v.lang); });
+    if(zh) u.voice=zh;
+    window.speechSynthesis.speak(u);
+  }catch(e){ toast("唸不出來，請大人幫忙唸喔！"); }
+}
+function toast(msg){
+  const root=document.getElementById("toast-root");
+  root.innerHTML='<div class="toast">'+esc(msg)+'</div>';
+  setTimeout(function(){ root.innerHTML=""; },2600);
+}
+function confettiBurst(big){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layer=document.getElementById("confetti");
+  const glyphs=["★","●","■","♥","▲"];
+  const colors=["#ffc107","#ff6b9d","#4dabf7","#51cf66","#9775fa","#ffa94d"];
+  const count=big?70:34;
+  for(let i=0;i<count;i++){
+    const s=document.createElement("span");
+    s.className="confetti";
+    s.textContent=choice(glyphs);
+    s.style.left=(Math.random()*100)+"vw";
+    s.style.color=choice(colors);
+    s.style.fontSize=randInt(16,34)+"px";
+    s.style.setProperty("--dx",randInt(-90,90)+"px");
+    s.style.setProperty("--rot",randInt(-540,540)+"deg");
+    s.style.animationDuration=(randInt(16,30)/10)+"s";
+    s.style.animationDelay=(Math.random()*0.35)+"s";
+    layer.appendChild(s);
+    setTimeout(function(){ s.remove(); },3600);
+  }
+}
+
+/* ================= home ================= */
+function stickerDefs(){
+  const defs=[];
+  for(const w of WORLDS) for(const dk of Object.keys(DIFFS)){
+    defs.push({id:w.id+"-"+dk, name:w.short+DIFFS[dk].rewardName, kind:DIFFS[dk].kind, color:w.color, variant:w.variant});
+  }
+  defs.push({id:"exam", name:EXAM.rewardName, kind:EXAM.kind, color:"#ff6b9d", variant:0, variant:0});
+  return defs;
+}
+function renderHome(){
+  document.getElementById("star-total").textContent=state.stars;
+  document.getElementById("exam-cleared").hidden=!state.cleared.has("exam");
+  const worldsEl=document.getElementById("worlds");
+  worldsEl.innerHTML=WORLDS.map(function(w){
+    const diffBtns=Object.keys(DIFFS).map(function(dk){
+      const d=DIFFS[dk];
+      const cleared=state.cleared.has(w.id+"-"+dk);
+      return '<button class="diff-btn'+(cleared?" cleared":"")+'" data-world="'+w.id+'" data-diff="'+dk+'">'
+        +'<span><span class="lv">'+d.label+'</span><br><span class="dstars">'+d.stars+'</span></span>'
+        +'<span class="reward">過關獎勵<br><b>'+d.rewardStars+' 顆星＋'+d.rewardName+'</b></span>'
+        +'<span class="go">'+(cleared?"✓":"▶")+'</span></button>';
+    }).join("");
+    return '<article class="world '+w.cls+'">'
+      +'<div class="world-art">'+worldArt(w.id)+'</div>'
+      +'<div class="world-body"><h2>'+w.name+'</h2><p class="desc">'+w.desc+'</p>'+diffBtns+'</div></article>';
+  }).join("");
+  worldsEl.querySelectorAll(".diff-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      playSound("click");
+      startWorldRun(btn.getAttribute("data-world"), btn.getAttribute("data-diff"));
+    });
+  });
+  document.getElementById("stickers").innerHTML=stickerDefs().map(function(s){
+    const got=state.stickers.has(s.id);
+    return '<div class="sticker'+(got?" got":"")+'">'+rewardSVG(s.kind,s.color,s.variant)+esc(s.name)+(got?"":"<br>還沒拿到")+'</div>';
+  }).join("");
+  syncSoundButtons();
+}
+function syncSoundButtons(){
+  const label=state.soundOn?"🔊":"🔇";
+  document.getElementById("sound-btn").textContent=label;
+  document.getElementById("sound-btn-2").textContent=label;
+}
+function showSection(id){
+  for(const s of ["home","game","result"]){
+    document.getElementById(s).hidden = (s!==id);
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================= game flow ================= */
+function startWorldRun(worldId, diffKey){
+  const w=WORLDS.find(function(x){return x.id===worldId;});
+  const d=DIFFS[diffKey];
+  startRun({
+    mode:"world", worldId:worldId, diffKey:diffKey,
+    title:w.name+"・"+d.label, diffLabel:d.label, diffStars:d.stars,
+    total:5, pass:4, rewardStars:d.rewardStars, rewardName:d.rewardName,
+    kind:d.kind, color:w.color, variant:w.variant, clearKey:worldId+"-"+diffKey,
+    stickerId:worldId+"-"+diffKey, stickerName:w.short+d.rewardName,
+    types:typesForWorld(worldId,5), genDiff:diffKey
+  });
+}
+function startExamRun(){
+  startRun({
+    mode:"exam", worldId:null, diffKey:"medium",
+    title:"考試挑戰", diffLabel:EXAM.label, diffStars:EXAM.stars,
+    total:EXAM.total, pass:EXAM.pass, rewardStars:EXAM.rewardStars,
+    rewardName:EXAM.rewardName, kind:EXAM.kind, color:"#ff6b9d",
+    clearKey:"exam", stickerId:"exam", stickerName:EXAM.rewardName,
+    types:shuffle(ALL_TYPES).slice(0,EXAM.total),
+    genDiff:"medium"
+  });
+}
+function startRun(cfg){
+  run={
+    cfg:cfg,
+    questions:cfg.types.map(function(t){ return genQuestion(t,cfg.genDiff); }),
+    idx:0, firstCorrect:0, attempts:0, resolved:false,
+    results:Array(cfg.total).fill(null), reviews:[]
+  };
+  document.getElementById("game-title").textContent=cfg.title;
+  document.getElementById("game-diff").innerHTML='困難程度 <span class="dstars">'+cfg.diffStars+'</span> '+cfg.diffLabel;
+  showSection("game");
+  renderQuestion();
+}
+function currentQ(){ return run.questions[run.idx]; }
+function renderQuestion(){
+  const q=currentQ(), cfg=run.cfg;
+  run.attempts=0; run.resolved=false;
+  document.getElementById("progress-text").textContent="第 "+(run.idx+1)+" 題 / 共 "+cfg.total+" 題";
+  document.getElementById("progress-reward").textContent="答對 "+cfg.pass+" 題過關，獎勵 "+cfg.rewardStars+" 顆星＋"+cfg.rewardName;
+  document.getElementById("progress-fill").style.width=(run.idx/cfg.total*100)+"%";
+  document.getElementById("progress-dots").innerHTML=run.results.map(function(r,i){
+    let cls="dot", txt=String(i+1);
+    if(r==="ok"){ cls+=" ok"; txt="✓"; }
+    else if(r==="miss"){ cls+=" miss"; txt="✗"; }
+    else if(i===run.idx) cls+=" now";
+    return '<span class="'+cls+'">'+txt+'</span>';
+  }).join("");
+  document.getElementById("q-type").textContent=TYPE_NAMES[q.type];
+  document.getElementById("q-prompt").textContent=q.prompt;
+  document.getElementById("q-sub").textContent=q.sub;
+  document.getElementById("q-visual").innerHTML=q.visual;
+  document.getElementById("hint-box").hidden=true;
+  document.getElementById("hint-box").textContent="💡 "+q.hint;
+  const fb=document.getElementById("feedback");
+  fb.hidden=true; fb.innerHTML="";
+  document.getElementById("next-btn").hidden=true;
+  document.getElementById("next-btn").textContent=(run.idx===cfg.total-1)?"看成績 ▶":"下一題 ▶";
+  const optsEl=document.getElementById("q-options");
+  optsEl.innerHTML=q.options.map(function(o,i){
+    return '<button class="option" data-i="'+i+'" aria-label="選項 '+(i+1)+'：'+esc(o.text)+'">'
+      +'<span class="num">'+(i+1)+'</span>'+o.html+'</button>';
+  }).join("");
+  optsEl.querySelectorAll(".option").forEach(function(btn){
+    btn.addEventListener("click",function(){ answer(parseInt(btn.getAttribute("data-i"),10), btn); });
+  });
+}
+function setFeedback(kind, title, bodyHTML){
+  const fb=document.getElementById("feedback");
+  fb.className="feedback "+kind;
+  fb.innerHTML='<span class="fb-title">'+title+'</span><span class="explain">'+bodyHTML+'</span>';
+  fb.hidden=false;
+}
+function resolveQuestion(firstTryCorrect){
+  run.resolved=true;
+  run.results[run.idx]=firstTryCorrect?"ok":"miss";
+  if(firstTryCorrect) run.firstCorrect++;
+  const q=currentQ();
+  if(q.reveal) document.getElementById("q-visual").innerHTML=q.reveal;
+  document.getElementById("progress-fill").style.width=((run.idx+1)/run.cfg.total*100)+"%";
+  document.getElementById("progress-dots").innerHTML=run.results.map(function(r,i){
+    let cls="dot", txt=String(i+1);
+    if(r==="ok"){ cls+=" ok"; txt="✓"; }
+    else if(r==="miss"){ cls+=" miss"; txt="✗"; }
+    else if(i===run.idx) cls+=" now";
+    return '<span class="'+cls+'">'+txt+'</span>';
+  }).join("");
+  const next=document.getElementById("next-btn");
+  next.hidden=false;
+  next.focus({preventScroll:true});
+}
+function answer(i, btn){
+  if(run.resolved || btn.disabled) return;
+  const q=currentQ();
+  const opt=q.options[i];
+  if(opt.correct){
+    btn.classList.add("correct");
+    document.querySelectorAll("#q-options .option").forEach(function(b){ b.disabled=true; });
+    playSound("correct");
+    confettiBurst(false);
+    const first=run.attempts===0;
+    setFeedback("good", choice(PRAISE), q.explanation);
+    resolveQuestion(first);
+  }else{
+    run.attempts++;
+    btn.classList.add("wrong","shake");
+    btn.disabled=true;
+    playSound("wrong");
+    if(run.attempts===1){
+      if(!run.reviews.some(function(r){return r.q===q;})) run.reviews.push({q:q});
+      setFeedback("try","差一點點，再試一次！","慢慢想，你可以的。需要幫忙可以按「提示」喔。");
+    }else{
+      document.querySelectorAll("#q-options .option").forEach(function(b,bi){
+        b.disabled=true;
+        if(q.options[bi].correct) b.classList.add("correct");
+      });
+      setFeedback("show","正確答案在這裡，我們一起看：",q.explanation);
+      resolveQuestion(false);
+    }
+  }
+}
+function finishRun(){
+  const cfg=run.cfg;
+  const passed=run.firstCorrect>=cfg.pass;
+  let earned=0, stickerNote="";
+  if(passed){
+    earned=cfg.rewardStars;
+    state.cleared.add(cfg.clearKey);
+    if(state.stickers.has(cfg.stickerId)){
+      stickerNote="「"+cfg.stickerName+"」已經在收藏牆上了！";
+    }else{
+      state.stickers.add(cfg.stickerId);
+      stickerNote="拿到新獎勵：「"+cfg.stickerName+"」，已經放進收藏牆！";
+    }
+    playSound("pass");
+    confettiBurst(true);
+  }else{
+    earned=3;
+    stickerNote="送你 3 顆努力星，再玩一次就會過關！";
+  }
+  state.stars+=earned;
+  renderHome();
+  renderResult(passed, earned, stickerNote);
+  showSection("result");
+}
+function renderResult(passed, earned, stickerNote){
+  const cfg=run.cfg;
+  // per-type breakdown (first-try correct)
+  const groups={};
+  run.questions.forEach(function(q,i){
+    const name=TYPE_NAMES[q.type];
+    if(!groups[name]) groups[name]={total:0,ok:0};
+    groups[name].total++;
+    if(run.results[i]==="ok") groups[name].ok++;
+  });
+  const groupNames=Object.keys(groups);
+  let breakdownHTML="";
+  if(groupNames.length>1){
+    const weak=groupNames.filter(function(n){ return groups[n].ok<groups[n].total; })
+      .sort(function(a,b){ return groups[a].ok/groups[a].total-groups[b].ok/groups[b].total; })[0];
+    breakdownHTML='<div class="breakdown"><h3>每一種題型的成績</h3>'
+      + groupNames.map(function(n){
+          const g=groups[n];
+          return '<div class="bd-row"><span class="bd-name">'+n+'</span>'
+            +'<span class="bd-track"><span class="bd-fill" style="display:block;width:'+(g.ok/g.total*100)+'%"></span></span>'
+            +'<span class="bd-num">'+g.ok+' / '+g.total+'</span></div>';
+        }).join("")
+      + (weak?'<p class="sub" style="margin-top:10px">家長小提示：「'+weak+'」還可以多練習幾次喔。</p>':'<p class="sub" style="margin-top:10px">每一種題型都答得很好！</p>')
+      + '</div>';
+  }
+  const diffOrder=["easy","medium","hard"];
+  const nextDiff=(cfg.mode==="world" && passed && diffOrder.indexOf(cfg.diffKey)<2)
+    ? diffOrder[diffOrder.indexOf(cfg.diffKey)+1] : null;
+  document.getElementById("result-card").innerHTML=
+    '<div class="reward-art bounce">'+(passed?rewardSVG(cfg.kind,cfg.color,cfg.variant):starSVG("#ffc107"))+'</div>'
+    +'<h2>'+(passed?"過關啦，太厲害了！":"就差一點點！")+'</h2>'
+    +'<p class="sub">'+esc(cfg.title)+'（困難程度 '+cfg.diffStars+' '+cfg.diffLabel+'）<br>'+esc(stickerNote)+'</p>'
+    +'<div class="score-row">'
+    +'<div class="score-box"><div class="big">'+run.firstCorrect+' / '+cfg.total+'</div><div class="cap">第一次就答對</div></div>'
+    +'<div class="score-box"><div class="big">+'+earned+' ★</div><div class="cap">這次拿到的星星</div></div>'
+    +'<div class="score-box"><div class="big">'+state.stars+' ★</div><div class="cap">星星總數</div></div>'
+    +'</div>'
+    + breakdownHTML
+    +'<div class="result-btns">'
+    +(nextDiff?'<button class="big-btn" id="res-next">挑戰'+DIFFS[nextDiff].label+' '+DIFFS[nextDiff].stars+' ▶</button>':"")
+    +'<button class="big-btn green" id="res-again">再玩一次</button>'
+    +'<button class="big-btn blue" id="res-home">回地圖</button>'
+    +'</div>';
+  document.getElementById("res-again").addEventListener("click",function(){
+    playSound("click");
+    if(cfg.mode==="exam") startExamRun(); else startWorldRun(cfg.worldId,cfg.diffKey);
+  });
+  document.getElementById("res-home").addEventListener("click",function(){
+    playSound("click"); renderHome(); showSection("home");
+  });
+  if(nextDiff){
+    document.getElementById("res-next").addEventListener("click",function(){
+      playSound("click"); startWorldRun(cfg.worldId,nextDiff);
+    });
+  }
+  // wrong-answer review
+  const reviewEl=document.getElementById("review");
+  if(run.reviews.length===0){
+    reviewEl.hidden=false;
+    reviewEl.innerHTML='<h2>錯題回顧</h2><p class="rev-note">這次全部第一次就答對，沒有錯題，太強了！</p>';
+  }else{
+    reviewEl.hidden=false;
+    reviewEl.innerHTML='<h2>錯題回顧</h2><p class="rev-note">這幾題剛剛答錯過，再看一次解法，下次就會了！</p>'
+      + run.reviews.map(function(r){
+          const q=r.q;
+          const correctOpt=q.options.find(function(o){return o.correct;});
+          const optVisual=(correctOpt && correctOpt.html.indexOf("<")>=0)
+            ? '<div class="rev-visual">'+correctOpt.html+'</div>' : "";
+          return '<div class="rev-item"><h3>'+TYPE_NAMES[q.type]+'：'+esc(q.prompt)+'</h3>'
+            +'<div class="rev-visual">'+(q.reveal||q.visual)+'</div>'
+            + optVisual
+            +'<div class="rev-ans">正確答案：'+esc(q.answerText)+'</div>'
+            +'<div class="rev-exp">'+q.explanation+'</div></div>';
+        }).join("");
+  }
+}
+
+/* ================= wire up ================= */
+document.getElementById("exam-btn").addEventListener("click",function(){ playSound("click"); startExamRun(); });
+document.getElementById("back-btn").addEventListener("click",function(){
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  renderHome(); showSection("home");
+});
+document.getElementById("next-btn").addEventListener("click",function(){
+  playSound("click");
+  if(run.idx>=run.cfg.total-1) finishRun();
+  else { run.idx++; renderQuestion(); window.scrollTo({top:0,behavior:"smooth"}); }
+});
+document.getElementById("hint-btn").addEventListener("click",function(){
+  document.getElementById("hint-box").hidden=false;
+  playSound("click");
+});
+document.getElementById("speak-btn").addEventListener("click",function(){ speak(currentQ().speech); });
+function toggleSound(){
+  state.soundOn=!state.soundOn;
+  syncSoundButtons();
+  if(state.soundOn) playSound("click");
+  toast(state.soundOn?"音效打開了":"音效關掉了");
+}
+document.getElementById("sound-btn").addEventListener("click",toggleSound);
+document.getElementById("sound-btn-2").addEventListener("click",toggleSound);
+document.getElementById("reset-btn").addEventListener("click",function(){
+  const root=document.getElementById("modal-root");
+  root.innerHTML='<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">'
+    +'<h2>要重設嗎？</h2><p>星星、過關紀錄和貼紙收藏都會清空，重新開始冒險。</p>'
+    +'<div class="row"><button class="big-btn" id="reset-yes">確定重設</button>'
+    +'<button class="big-btn blue" id="reset-no">不要</button></div></div></div>';
+  document.getElementById("reset-no").addEventListener("click",function(){ root.innerHTML=""; });
+  document.getElementById("reset-yes").addEventListener("click",function(){
+    state.stars=0; state.cleared.clear(); state.stickers.clear();
+    root.innerHTML=""; renderHome(); toast("已經重設，重新開始冒險！");
+  });
+});
+document.getElementById("pouch-star").innerHTML=starSVG("#ffc107");
+document.getElementById("exam-art").innerHTML=rewardSVG("badge","#ff6b9d");
+renderHome();
+
+/* exposed for automated checks of the generators */
+window.__adventureTest={
+  genQuestion:genQuestion, genEgg:genEgg, genCube:genCube, genPuzzle:genPuzzle,
+  genPattern:genPattern, genSymbol:genSymbol,
+  genRobot:genRobot, genMirror:genMirror, genLadybug:genLadybug,
+  genJersey:genJersey, genPyramid:genPyramid, genPuzzleEq:genPuzzleEq,
+  genDecor:genDecor, genFruit:genFruit, genWater:genWater,
+  genOverlay:genOverlay, genCubeView:genCubeView,
+  ALL_TYPES:ALL_TYPES, typesForWorld:typesForWorld,
+  shapesEquivalent:shapesEquivalent, polyCanonical:polyCanonical, state:state
+};
 </script>
 </body>
 </html>
+<script>(() => {
+  addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
+    if (!link || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
+    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
+  });
+})();</script>
