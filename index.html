@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff7e8">
+<title>小小邏輯探險家</title>
+<style>
+:root{--ink:#24324a;--muted:#718096;--cream:#fff7e8;--paper:#fffdf8;--blue:#6bb8e8;--yellow:#ffd166;--pink:#ff9fba;--green:#8bd3a8;--purple:#b7a4f5;--orange:#ffad66;--shadow:0 8px 22px #30445b16}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--cream);color:var(--ink);touch-action:manipulation}
+body{min-height:100dvh}.app{max-width:1100px;margin:auto;padding:16px 20px 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(20px,3vw,30px)}.brand-icon{width:48px;height:48px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;font-size:28px;box-shadow:var(--shadow)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#fff;border:2px solid #f1e6d3;border-radius:99px;padding:8px 13px;font-weight:800;font-size:14px}.pill b{color:#e69a24}
+.screen{display:none}.screen.active{display:block}
+.hero{background:linear-gradient(135deg,#fff 0%,#fff3d6 100%);border-radius:28px;padding:clamp(20px,4vw,38px);box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.15;margin:0 0 12px}.hero p{font-size:clamp(16px,2vw,20px);line-height:1.6;color:#5b6980;margin:0 0 20px}.hero-art{font-size:clamp(80px,13vw,140px);text-align:center;filter:drop-shadow(0 12px 4px #d9b66a55)}
+.btn{border:0;border-radius:18px;padding:14px 22px;font-size:19px;font-weight:900;cursor:pointer;min-height:54px;background:var(--blue);color:#12334c;box-shadow:0 5px 0 #4a9acb;transition:transform .08s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4a9acb}.btn.secondary{background:#fff;box-shadow:0 4px 0 #e8dfd1;color:var(--ink)}.btn.small{font-size:15px;min-height:42px;padding:9px 15px;border-radius:14px}
+.section-title{font-size:22px;font-weight:900;margin:24px 0 12px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.level{border:3px solid transparent;background:#fff;border-radius:20px;padding:16px;text-align:left;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}.level:active{transform:scale(.98)}.level .emoji{font-size:30px}.level strong{display:block;font-size:18px;margin:5px 0}.level span{font-size:14px;color:var(--muted)}.level.easy{border-color:#a8dfbc}.level.mid{border-color:#ffe09a}.level.hard{border-color:#f7b1c4}
+.note{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.progress-wrap{height:12px;background:#e9e2d5;border-radius:99px;overflow:hidden;flex:1}.progress{height:100%;width:0;background:linear-gradient(90deg,#8bd3a8,#61b8df);border-radius:99px;transition:width .3s}
+.quiz-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);min-height:450px;display:flex;flex-direction:column}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:13px;font-weight:900;border-radius:99px;padding:6px 11px;background:#edf7ff;color:#36769c}.tag.diff-easy{background:#e7f7ec;color:#34794d}.tag.diff-mid{background:#fff4d9;color:#966a16}.tag.diff-hard{background:#ffe8ef;color:#a64e6b}
+.question{font-size:clamp(23px,3vw,32px);font-weight:900;text-align:center;margin:22px 0 12px;line-height:1.35}.hint{text-align:center;color:var(--muted);font-size:16px;margin-bottom:18px}
+.visual{min-height:135px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 18px;font-size:clamp(30px,5vw,54px);font-weight:900}.bubble{display:inline-grid;place-items:center;min-width:58px;min-height:58px;padding:6px 12px;border-radius:18px;background:#fff3cf;border:3px solid #f3d98d;box-shadow:0 4px 0 #e8d39a}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto}.answer{border:3px solid #e8edf2;background:#f8fbff;border-radius:20px;min-height:78px;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #e2e8ee}.answer:active{transform:translateY(2px);box-shadow:0 2px 0 #e2e8ee}.answer.correct{background:#e8f8ee;border-color:#75c995}.answer.wrong{background:#fff0f0;border-color:#f0a1a1}
+.feedback{min-height:54px;text-align:center;padding:12px 6px 0;font-weight:900;font-size:18px}.feedback.good{color:#27945a}.feedback.try{color:#d47a39}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.reward{font-weight:900;color:#bd8422}.hidden{display:none!important}
+.end-card{background:#fff;border-radius:28px;padding:32px;text-align:center;box-shadow:var(--shadow)}.end-emoji{font-size:80px}.end-card h2{font-size:34px;margin:8px}.end-card p{font-size:18px;color:var(--muted)}
+.badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px}.badge{background:#fff2c9;border-radius:16px;padding:12px 15px;font-weight:900}
+@media(max-width:700px){.app{padding:12px}.hero{grid-template-columns:1fr}.hero-art{display:none}.levels{grid-template-columns:1fr}.quiz-card{min-height:calc(100dvh - 145px)}.answers{gap:8px}.answer{min-height:72px}.brand-icon{width:40px;height:40px}.pill{padding:7px 10px;font-size:12px}}
+@media(min-width:701px){.quiz-card{min-height:540px}.visual{min-height:190px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="brand-icon">🧭</div>小小邏輯探險家</div>
+  <div class="stats"><div class="pill">⭐ 星星 <b id="stars">0</b></div><div class="pill">🏅 徽章 <b id="badgeCount">0</b></div></div>
+</header>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div><h1>準備好動動<br>小腦袋了嗎？</h1><p>闖過有趣的數字、圖形和觀察任務！每答對一題，就能收集星星，慢慢成為邏輯小高手。</p><button class="btn" onclick="startGame('mix')">🚀 開始探險</button></div>
+    <div class="hero-art">🦊💡</div>
+  </div>
+  <div class="section-title">選擇今天的挑戰</div>
+  <div class="levels">
+    <button class="level easy" onclick="startGame('easy')"><div class="emoji">🌱</div><strong>暖身小任務</strong><span>簡單｜每題 1 顆星<br>看圖、數數、找規律</span></button>
+    <button class="level mid" onclick="startGame('mid')"><div class="emoji">🧩</div><strong>動腦挑戰</strong><span>普通｜每題 2 顆星<br>數字推理、圖形變化</span></button>
+    <button class="level hard" onclick="startGame('hard')"><div class="emoji">🏆</div><strong>高手任務</strong><span>困難｜每題 3 顆星<br>多步驟觀察與空間想像</span></button>
+  </div>
+  <p class="note">家長小提醒：題目是依照練習卷中常見的易錯題型延伸設計，包含數字路徑、圖形拼組、鏡像、圖案規律、符號算式與數量推理。答錯可以再試，不會扣星星。</p>
+</section>
+
+<section id="game" class="screen">
+  <div class="topline"><button class="btn secondary small" onclick="goHome()">← 回首頁</button><div class="progress-wrap"><div id="progress" class="progress"></div></div><b id="counter">1 / 8</b></div>
+  <div class="quiz-card">
+    <div class="meta"><span id="typeTag" class="tag">觀察力</span><span id="difficulty" class="tag diff-easy">簡單</span><span id="reward" class="tag">答對 +1 ⭐</span></div>
+    <div id="question" class="question"></div>
+    <div id="hint" class="hint"></div>
+    <div id="visual" class="visual"></div>
+    <div id="answers" class="answers"></div>
+    <div id="feedback" class="feedback"></div>
+    <div class="bottom"><div class="reward" id="streak">✨ 開始累積連勝吧！</div><button id="next" class="btn hidden" onclick="nextQuestion()">下一題 ➜</button></div>
+  </div>
+</section>
+
+<section id="finish" class="screen">
+  <div class="end-card"><div class="end-emoji">🎉🏆🎉</div><h2>探險完成！</h2><p id="summary"></p><div class="badges" id="earned"></div><button class="btn" onclick="startGame(currentMode)">再玩一次</button> <button class="btn secondary" onclick="goHome()">回首頁</button></div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let stars=0,badges=0,currentMode='mix',questions=[],index=0,streak=0,earnedThis=0,answered=false;
+const types=['數字規律','圖形觀察','符號算式','空間想像','鏡像與方向','數量推理'];
+const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+function show(id){['home','game','finish'].forEach(x=>$(x).classList.toggle('active',x===id))}
+function goHome(){show('home');updateStats()}
+function updateStats(){$('stars').textContent=stars;$('badgeCount').textContent=badges}
+function makeQ(type,diff){
+ const easy=diff===0, hard=diff===2;
+ if(type==='數字規律'){
+  let start=easy?rnd(5)+1:rnd(8)+2, step=hard?pick([2,3,4]):1;
+  let seq=[0,1,2,3].map(i=>start+i*step), ans=start+4*step;
+  return {type,question:'數字排排站，下一個數字是？',hint:'看看每次增加多少。',visual:seq.map(n=>`<span class="bubble">${n}</span>`).join('<span style="color:#e99b42">→</span>')+'<span style="color:#e99b42">?</span>',answer:String(ans),options:opts(ans),diff};
+ }
+ if(type==='符號算式'){
+  let a=easy?pick([2,3,4,5]):pick([4,5,6,7]),b=easy?pick([1,2,3]):pick([2,3,4]),c=a-b;
+  return {type,question:'想一想，星星代表多少？',hint:`🌟 − ${b} = ${c}，🌟 是多少？`,visual:`<span>🌟 − ${b} = ${c}</span>`,answer:String(a),options:opts(a),diff};
+ }
+ if(type==='數量推理'){
+  let a=rnd(5)+3,b=rnd(4)+1,ans=a+b;
+  return {type,question:'把兩堆東西合起來，一共有幾個？',hint:'可以先數左邊，再接著數右邊。',visual:`<span>🍎</span><b>${'●'.repeat(a)}</b><span>＋</span><span>🍊</span><b>${'●'.repeat(b)}</b>`,answer:String(ans),options:opts(ans),diff};
+ }
+ if(type==='圖形觀察'){
+  let patterns=[['🔴','🔵','🔴','🔵'],['⭐','🌙','⭐','🌙'],['🔺','🟦','🔺','🟦']];
+  let p=pick(patterns),ans=p[0];
+  if(hard){p=['🔴','🔵','🟢','🔴'];ans='🔵'}
+  return {type,question:'仔細看圖案，問號應該放哪一個？',hint:'找找看圖案出現的順序。',visual:p.map(x=>`<span class="bubble">${x}</span>`).join('')+'<span>❓</span>',answer:ans,options:shuffle([ans,...pick([['🟡','🟣'],['🌟','🌙'],['🟠','🟢']]).filter(x=>x!==ans).slice(0,2)]),diff};
+ }
+ if(type==='空間想像'){
+  let shapes=easy?['🧊','🧊','🧊']:['🧱','🧊','🧱'];
+  let ans=easy?'3':'4';
+  if(hard)ans='5';
+  return {type,question:'積木有幾個？數一數看得到的方塊。',hint:'被擋住的地方也要想一想喔！',visual:`<span style="font-size:65px">🧊</span><span style="font-size:65px">🧊</span><span style="font-size:65px">🧊</span>${hard?'<span style="font-size:65px">🧊</span>':''}`,answer:ans,options:opts(+ans),diff};
+ }
+ if(type==='鏡像與方向'){
+  let ans=pick(['⬅️','➡️','⬆️']);
+  let map={'⬅️':'➡️','➡️':'⬅️','⬆️':'⬆️'};
+  return {type,question:'照鏡子看，箭頭會朝哪裡？',hint:'鏡子會讓左右交換喔！',visual:`<span>${ans}</span><span>🪞</span><span>❓</span>`,answer:map[ans],options:shuffle(['⬅️','➡️','⬆️']),diff};
+ }
+}
+function opts(n){let arr=new Set([n]);while(arr.size<3){let v=Math.max(0,n+pick([-3,-2,-1,1,2,3]));arr.add(v)}return shuffle([...arr].map(String))}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startGame(mode){
+ currentMode=mode;index=0;streak=0;earnedThis=0;
+ let d=mode==='easy'?0:mode==='mid'?1:mode==='hard'?2:-1;
+ let pool=d===0?['數量推理','數字規律','圖形觀察']:d===1?['數字規律','符號算式','鏡像與方向','圖形觀察']:d===2?['空間想像','符號算式','鏡像與方向','數字規律']:types;
+ questions=Array.from({length:8},(_,i)=>makeQ(pick(pool),d===-1?i%3:d));
+ show('game');render();
+}
+function render(){
+ let q=questions[index];answered=false;
+ $('progress').style.width=(index/8*100)+'%';$('counter').textContent=`${index+1} / 8`;
+ $('typeTag').textContent=q.type;
+ let d=q.diff;$('difficulty').textContent=['簡單','普通','困難'][d];$('difficulty').className='tag '+['diff-easy','diff-mid','diff-hard'][d];
+ let reward=d+1;$('reward').textContent=`答對 +${reward} ⭐`;
+ $('question').textContent=q.question;$('hint').textContent=q.hint;$('visual').innerHTML=q.visual;
+ $('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');
+ $('streak').textContent=streak?`🔥 連續答對 ${streak} 題`:'✨ 開始累積連勝吧！';
+ $('answers').innerHTML='';
+ q.options.forEach(opt=>{let b=document.createElement('button');b.className='answer';b.textContent=opt;b.onclick=()=>choose(b,opt,q);$('answers').appendChild(b)});
+}
+function choose(btn,opt,q){
+ if(answered)return;
+ if(String(opt)===String(q.answer)){
+  answered=true;let gain=q.diff+1;stars+=gain;earnedThis+=gain;streak++;updateStats();
+  btn.classList.add('correct');$('feedback').textContent=pick(['太棒了！答對了！🎉','好厲害！你觀察得很仔細！⭐','答對啦！再接再厲！👏']);$('feedback').className='feedback good';
+  $('answers').querySelectorAll('button').forEach(b=>b.disabled=true);
+  $('next').classList.remove('hidden');
+ }else{
+  btn.classList.add('wrong');btn.disabled=true;streak=0;$('feedback').textContent='再想一想！看看提示，還有一次機會喔 😊';$('feedback').className='feedback try';
+  $('streak').textContent='🌈 錯了也沒關係，勇敢再試一次！';
+ }
+}
+function nextQuestion(){index++;if(index>=questions.length){finish();return}render()}
+function finish(){
+ show('finish');$('progress').style.width='100%';let count=earnedThis;
+ let badge=count>=12?'邏輯小達人':count>=7?'認真探險家':'勇敢挑戰者';badges++;updateStats();
+ $('summary').textContent=`這次收集了 ${count} 顆星星！你完成了 8 個任務，真的很棒！`;
+ $('earned').innerHTML=`<div class="badge">🏅 ${badge}</div><div class="badge">⭐ +${count} 顆星</div><div class="badge">🧠 完成 8 題</div>`;
+}
+</script>
+</body>
+</html>
